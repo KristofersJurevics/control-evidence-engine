@@ -1,16 +1,46 @@
 {
   "title": "cee: two snapshots, one drift report, one tamper check",
   "out": "docs/demo/demo.svg",
-  "width_cols": 100,
+  "width_cols": 76,
   "steps": [
-    {"cmd": "rm -rf out", "run": "python -c \"import shutil; shutil.rmtree('out', ignore_errors=True)\"", "hidden": true, "expect_exit": 0},
-    {"cmd": "python -m cee run examples/baseline --exceptions examples/exceptions.json --out out/baseline --ledger out/ledger.jsonl", "max_lines": 20, "expect_exit": 1},
-    {"cmd": "python -m cee run examples/drifted --exceptions examples/exceptions.json --out out/drifted --ledger out/ledger.jsonl", "max_lines": 4, "keep": "tail", "expect_exit": 1},
-    {"cmd": "python -m cee drift out/baseline/evidence.json out/drifted/evidence.json", "max_lines": 9, "expect_exit": 1},
-    {"cmd": "python -m cee verify out/drifted --snapshots examples/drifted --ledger out/ledger.jsonl", "max_lines": 10, "expect_exit": 0},
-    {"cmd": "cp -r out/baseline out/edited && sed -i '0,/\"status\": \"fail\"/s//\"status\": \"pass\"/' out/edited/evidence.json",
-     "run": "python -c \"import shutil,pathlib; shutil.copytree('out/baseline','out/edited'); p=pathlib.Path('out/edited/evidence.json'); s=p.read_text(encoding='utf-8'); p.write_text(s.replace(chr(34)+'status'+chr(34)+': '+chr(34)+'fail'+chr(34), chr(34)+'status'+chr(34)+': '+chr(34)+'pass'+chr(34), 1), encoding='utf-8', newline=chr(10))\"",
-     "max_lines": 2, "expect_exit": 0},
-    {"cmd": "python -m cee verify out/edited", "max_lines": 8, "expect_exit": 1}
-  ]
+    {
+      "cmd": "rm -rf out",
+      "run": "python -c \"import shutil; shutil.rmtree('out', ignore_errors=True)\"",
+      "hidden": true,
+      "expect_exit": 0
+    },
+    {
+      "cmd": "python -m cee run examples/baseline --exceptions examples/exceptions.json --out out/baseline --ledger out/ledger.jsonl",
+      "max_lines": 20,
+      "expect_exit": 1
+    },
+    {
+      "cmd": "python -m cee run examples/drifted --exceptions examples/exceptions.json --out out/drifted --ledger out/ledger.jsonl",
+      "max_lines": 4,
+      "keep": "tail",
+      "expect_exit": 1
+    },
+    {
+      "cmd": "python -m cee drift out/baseline/evidence.json out/drifted/evidence.json",
+      "max_lines": 9,
+      "expect_exit": 1
+    },
+    {
+      "cmd": "python -m cee verify out/drifted --snapshots examples/drifted --ledger out/ledger.jsonl",
+      "max_lines": 10,
+      "expect_exit": 0
+    },
+    {
+      "cmd": "cp -r out/baseline out/edited && sed -i '0,/\"status\": \"fail\"/s//\"status\": \"pass\"/' out/edited/evidence.json",
+      "run": "python -c \"import shutil,pathlib; shutil.copytree('out/baseline','out/edited'); p=pathlib.Path('out/edited/evidence.json'); s=p.read_text(encoding='utf-8'); p.write_text(s.replace(chr(34)+'status'+chr(34)+': '+chr(34)+'fail'+chr(34), chr(34)+'status'+chr(34)+': '+chr(34)+'pass'+chr(34), 1), encoding='utf-8', newline=chr(10))\"",
+      "max_lines": 2,
+      "expect_exit": 0
+    },
+    {
+      "cmd": "python -m cee verify out/edited",
+      "max_lines": 8,
+      "expect_exit": 1
+    }
+  ],
+  "accent": "#1864ab"
 }

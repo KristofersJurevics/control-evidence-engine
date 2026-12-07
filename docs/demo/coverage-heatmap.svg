@@ -1,198 +1,221 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="548" viewBox="0 0 1018 548" role="img" aria-label="Control coverage heatmap">
-<title>Control coverage heatmap, generated from evidence.json</title>
-<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
-<rect width="1018" height="548" rx="8" fill="#0d1117" stroke="#30363d"/>
-<text x="24" y="30" fill="#e6edf3" font-size="16" text-anchor="start" font-weight="600">NIST SP 800-53 Rev 5: test results per control</text>
-<text x="24" y="50" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">contoso-prod (synthetic), catalog 2026.12. One square per test. Generated from evidence.json by tools/render_heatmap.py</text>
-<text x="24" y="80" fill="#8b949e" font-size="12" text-anchor="start" font-weight="600">Control</text>
-<text x="354" y="80" fill="#8b949e" font-size="12" text-anchor="start" font-weight="600">Run as of 2026-11-02</text>
-<text x="604" y="80" fill="#8b949e" font-size="12" text-anchor="start" font-weight="600">Run as of 2026-12-01</text>
-<text x="889.0" y="80" fill="#8b949e" font-size="12" text-anchor="middle" font-weight="600">HIPAA</text>
-<text x="959.0" y="80" fill="#8b949e" font-size="12" text-anchor="middle" font-weight="600">CIS</text>
-<rect x="16" y="92" width="986" height="30" fill="#161b22"/>
-<text x="24" y="112" fill="#e6edf3" font-size="13" class="m" font-weight="600">AC-2</text>
-<text x="94" y="112" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Account Management</text>
-<rect x="354" y="97" width="20" height="20" rx="3" fill="#2ea043"><title>AC-2.azure-orphaned-assignments: pass</title></rect>
-<rect x="378" y="97" width="20" height="20" rx="3" fill="#6e7681"><title>AC-2.access-review-signoff: manual</title></rect>
-<text x="388.0" y="112" fill="#e6edf3" font-size="11" text-anchor="middle" font-weight="600">M</text>
-<text x="434" y="112" fill="#6e7681" font-size="12" text-anchor="start" font-weight="600">MANUAL</text>
-<rect x="604" y="97" width="20" height="20" rx="3" fill="#da3633"><title>AC-2.azure-orphaned-assignments: fail</title></rect>
-<rect x="628" y="97" width="20" height="20" rx="3" fill="#6e7681"><title>AC-2.access-review-signoff: manual</title></rect>
-<text x="638.0" y="112" fill="#e6edf3" font-size="11" text-anchor="middle" font-weight="600">M</text>
-<text x="684" y="112" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="112" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">1 rec</text>
-<rect x="871.0" y="97" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="112" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="97" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="959.0" y="112" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<text x="24" y="142" fill="#e6edf3" font-size="13" class="m" font-weight="600">AC-2(3)</text>
-<text x="94" y="142" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Account Management | Disable Acco...</text>
-<rect x="354" y="127" width="20" height="20" rx="3" fill="#2ea043"><title>AC-2(3).entra-inactive-users: pass</title></rect>
-<rect x="378" y="127" width="20" height="20" rx="3" fill="#2ea043"><title>AC-2(3).aws-unused-credentials: pass</title></rect>
-<text x="434" y="142" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="127" width="20" height="20" rx="3" fill="#da3633"><title>AC-2(3).entra-inactive-users: fail</title></rect>
-<rect x="628" y="127" width="20" height="20" rx="3" fill="#da3633"><title>AC-2(3).aws-unused-credentials: fail</title></rect>
-<text x="684" y="142" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="142" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">2 rec</text>
-<rect x="871.0" y="127" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="142" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="127" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="959.0" y="142" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="16" y="152" width="986" height="30" fill="#161b22"/>
-<text x="24" y="172" fill="#e6edf3" font-size="13" class="m" font-weight="600">AC-6</text>
-<text x="94" y="172" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Least Privilege</text>
-<rect x="354" y="157" width="20" height="20" rx="3" fill="#2ea043"><title>AC-6.azure-owner-count: pass</title></rect>
-<rect x="378" y="157" width="20" height="20" rx="3" fill="#d29922"><title>AC-6.aws-no-direct-admin: risk_accepted</title></rect>
-<text x="434" y="172" fill="#d29922" font-size="12" text-anchor="start" font-weight="600">RISK ACCEPTED</text>
-<rect x="604" y="157" width="20" height="20" rx="3" fill="#da3633"><title>AC-6.azure-owner-count: fail</title></rect>
-<rect x="628" y="157" width="20" height="20" rx="3" fill="#da3633"><title>AC-6.aws-no-direct-admin: fail</title></rect>
-<text x="684" y="172" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="172" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">2 rec</text>
-<rect x="871.0" y="157" width="36" height="20" rx="3" fill="#1158c7" stroke="#1158c7"/>
-<text x="889.0" y="172" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">2</text>
-<rect x="941.0" y="157" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="959.0" y="172" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<text x="24" y="202" fill="#e6edf3" font-size="13" class="m" font-weight="600">AC-6(5)</text>
-<text x="94" y="202" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Least Privilege | Privileged Acco...</text>
-<rect x="354" y="187" width="20" height="20" rx="3" fill="#2ea043"><title>AC-6(5).azure-dedicated-admin-accounts: pass</title></rect>
-<rect x="378" y="187" width="20" height="20" rx="3" fill="#2ea043"><title>AC-6(5).aws-root-no-access-keys: pass</title></rect>
-<text x="434" y="202" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="187" width="20" height="20" rx="3" fill="#da3633"><title>AC-6(5).azure-dedicated-admin-accounts: fail</title></rect>
-<rect x="628" y="187" width="20" height="20" rx="3" fill="#2ea043"><title>AC-6(5).aws-root-no-access-keys: pass</title></rect>
-<text x="684" y="202" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="202" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">2 rec</text>
-<rect x="871.0" y="187" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="202" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="187" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="959.0" y="202" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="16" y="212" width="986" height="30" fill="#161b22"/>
-<text x="24" y="232" fill="#e6edf3" font-size="13" class="m" font-weight="600">IA-2(1)</text>
-<text x="94" y="232" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Identification and Authentication...</text>
-<rect x="354" y="217" width="20" height="20" rx="3" fill="#2ea043"><title>IA-2(1).entra-admins-mfa-registered: pass</title></rect>
-<rect x="378" y="217" width="20" height="20" rx="3" fill="#2ea043"><title>IA-2(1).entra-ca-mfa-admins: pass</title></rect>
-<rect x="402" y="217" width="20" height="20" rx="3" fill="#2ea043"><title>IA-2(1).aws-root-mfa: pass</title></rect>
-<text x="434" y="232" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="217" width="20" height="20" rx="3" fill="#da3633"><title>IA-2(1).entra-admins-mfa-registered: fail</title></rect>
-<rect x="628" y="217" width="20" height="20" rx="3" fill="#da3633"><title>IA-2(1).entra-ca-mfa-admins: fail</title></rect>
-<rect x="652" y="217" width="20" height="20" rx="3" fill="#2ea043"><title>IA-2(1).aws-root-mfa: pass</title></rect>
-<text x="684" y="232" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="232" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">2 rec</text>
-<rect x="871.0" y="217" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="232" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="217" width="36" height="20" rx="3" fill="#1158c7" stroke="#1158c7"/>
-<text x="959.0" y="232" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">2</text>
-<text x="24" y="262" fill="#e6edf3" font-size="13" class="m" font-weight="600">IA-5</text>
-<text x="94" y="262" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Authenticator Management</text>
-<rect x="354" y="247" width="20" height="20" rx="3" fill="#2ea043"><title>IA-5.aws-password-policy: pass</title></rect>
-<rect x="378" y="247" width="20" height="20" rx="3" fill="#2ea043"><title>IA-5.aws-access-key-rotation: pass</title></rect>
-<rect x="402" y="247" width="20" height="20" rx="3" fill="#2ea043"><title>IA-5.aws-single-active-key: pass</title></rect>
-<text x="434" y="262" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="247" width="20" height="20" rx="3" fill="#2ea043"><title>IA-5.aws-password-policy: pass</title></rect>
-<rect x="628" y="247" width="20" height="20" rx="3" fill="#da3633"><title>IA-5.aws-access-key-rotation: fail</title></rect>
-<rect x="652" y="247" width="20" height="20" rx="3" fill="#da3633"><title>IA-5.aws-single-active-key: fail</title></rect>
-<text x="684" y="262" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="262" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">2 rec</text>
-<rect x="871.0" y="247" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="262" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="247" width="36" height="20" rx="3" fill="#79c0ff" stroke="#79c0ff"/>
-<text x="959.0" y="262" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">4</text>
-<rect x="16" y="272" width="986" height="30" fill="#161b22"/>
-<text x="24" y="292" fill="#e6edf3" font-size="13" class="m" font-weight="600">AU-2</text>
-<text x="94" y="292" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Event Logging</text>
-<rect x="354" y="277" width="20" height="20" rx="3" fill="#2ea043"><title>AU-2.aws-cloudtrail-multiregion: pass</title></rect>
-<rect x="378" y="277" width="20" height="20" rx="3" fill="#2ea043"><title>AU-2.azure-activity-log-export: pass</title></rect>
-<text x="434" y="292" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="277" width="20" height="20" rx="3" fill="#2ea043"><title>AU-2.aws-cloudtrail-multiregion: pass</title></rect>
-<rect x="628" y="277" width="20" height="20" rx="3" fill="#2ea043"><title>AU-2.azure-activity-log-export: pass</title></rect>
-<text x="684" y="292" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="871.0" y="277" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="292" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="277" width="36" height="20" rx="3" fill="#388bfd" stroke="#388bfd"/>
-<text x="959.0" y="292" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">3</text>
-<text x="24" y="322" fill="#e6edf3" font-size="13" class="m" font-weight="600">AU-9</text>
-<text x="94" y="322" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Protection of Audit Information</text>
-<rect x="354" y="307" width="20" height="20" rx="3" fill="#2ea043"><title>AU-9.aws-cloudtrail-log-validation: pass</title></rect>
-<rect x="378" y="307" width="20" height="20" rx="3" fill="#2ea043"><title>AU-9.aws-cloudtrail-kms: pass</title></rect>
-<rect x="402" y="307" width="20" height="20" rx="3" fill="#2ea043"><title>AU-9.aws-trail-bucket-not-public: pass</title></rect>
-<text x="434" y="322" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="307" width="20" height="20" rx="3" fill="#da3633"><title>AU-9.aws-cloudtrail-log-validation: fail</title></rect>
-<rect x="628" y="307" width="20" height="20" rx="3" fill="#2ea043"><title>AU-9.aws-cloudtrail-kms: pass</title></rect>
-<rect x="652" y="307" width="20" height="20" rx="3" fill="#2ea043"><title>AU-9.aws-trail-bucket-not-public: pass</title></rect>
-<text x="684" y="322" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="322" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">1 rec</text>
-<rect x="871.0" y="307" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="322" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="307" width="36" height="20" rx="3" fill="#1158c7" stroke="#1158c7"/>
-<text x="959.0" y="322" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">2</text>
-<rect x="16" y="332" width="986" height="30" fill="#161b22"/>
-<text x="24" y="352" fill="#e6edf3" font-size="13" class="m" font-weight="600">CM-2</text>
-<text x="94" y="352" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Baseline Configuration</text>
-<rect x="354" y="337" width="20" height="20" rx="3" fill="#2ea043"><title>CM-2.aws-config-recorder: pass</title></rect>
-<rect x="378" y="337" width="20" height="20" rx="3" fill="#6e7681"><title>CM-2.baseline-approved: manual</title></rect>
-<text x="388.0" y="352" fill="#e6edf3" font-size="11" text-anchor="middle" font-weight="600">M</text>
-<text x="434" y="352" fill="#6e7681" font-size="12" text-anchor="start" font-weight="600">MANUAL</text>
-<rect x="604" y="337" width="20" height="20" rx="3" fill="#2ea043"><title>CM-2.aws-config-recorder: pass</title></rect>
-<rect x="628" y="337" width="20" height="20" rx="3" fill="#6e7681"><title>CM-2.baseline-approved: manual</title></rect>
-<text x="638.0" y="352" fill="#e6edf3" font-size="11" text-anchor="middle" font-weight="600">M</text>
-<text x="684" y="352" fill="#6e7681" font-size="12" text-anchor="start" font-weight="600">MANUAL</text>
-<rect x="871.0" y="337" width="36" height="20" rx="3" fill="none" stroke="#30363d"/>
-<text x="889.0" y="352" fill="#8b949e" font-size="12" text-anchor="middle" font-weight="normal">-</text>
-<rect x="941.0" y="337" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="959.0" y="352" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<text x="24" y="382" fill="#e6edf3" font-size="13" class="m" font-weight="600">CM-6</text>
-<text x="94" y="382" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Configuration Settings</text>
-<rect x="354" y="367" width="20" height="20" rx="3" fill="#da3633"><title>CM-6.azure-policy-baseline: fail</title></rect>
-<rect x="378" y="367" width="20" height="20" rx="3" fill="#2ea043"><title>CM-6.azure-storage-secure-transfer: pass</title></rect>
-<rect x="402" y="367" width="20" height="20" rx="3" fill="#2ea043"><title>CM-6.aws-s3-block-public-access: pass</title></rect>
-<text x="434" y="382" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="542" y="382" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">2 rec</text>
-<rect x="604" y="367" width="20" height="20" rx="3" fill="#2ea043"><title>CM-6.azure-policy-baseline: pass</title></rect>
-<rect x="628" y="367" width="20" height="20" rx="3" fill="#2ea043"><title>CM-6.azure-storage-secure-transfer: pass</title></rect>
-<rect x="652" y="367" width="20" height="20" rx="3" fill="#2ea043"><title>CM-6.aws-s3-block-public-access: pass</title></rect>
-<text x="684" y="382" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="871.0" y="367" width="36" height="20" rx="3" fill="none" stroke="#30363d"/>
-<text x="889.0" y="382" fill="#8b949e" font-size="12" text-anchor="middle" font-weight="normal">-</text>
-<rect x="941.0" y="367" width="36" height="20" rx="3" fill="#388bfd" stroke="#388bfd"/>
-<text x="959.0" y="382" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">3</text>
-<rect x="16" y="392" width="986" height="30" fill="#161b22"/>
-<text x="24" y="412" fill="#e6edf3" font-size="13" class="m" font-weight="600">SC-28</text>
-<text x="94" y="412" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">Protection of Information at Rest</text>
-<rect x="354" y="397" width="20" height="20" rx="3" fill="#2ea043"><title>SC-28.aws-s3-encryption: pass</title></rect>
-<rect x="378" y="397" width="20" height="20" rx="3" fill="#2ea043"><title>SC-28.azure-storage-encryption: pass</title></rect>
-<text x="434" y="412" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="397" width="20" height="20" rx="3" fill="#2ea043"><title>SC-28.aws-s3-encryption: pass</title></rect>
-<rect x="628" y="397" width="20" height="20" rx="3" fill="#2ea043"><title>SC-28.azure-storage-encryption: pass</title></rect>
-<text x="684" y="412" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="871.0" y="397" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="412" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="397" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="959.0" y="412" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<text x="24" y="442" fill="#e6edf3" font-size="13" class="m" font-weight="600">SI-4</text>
-<text x="94" y="442" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">System Monitoring</text>
-<rect x="354" y="427" width="20" height="20" rx="3" fill="#2ea043"><title>SI-4.aws-guardduty: pass</title></rect>
-<rect x="378" y="427" width="20" height="20" rx="3" fill="#2ea043"><title>SI-4.azure-defender-plans: pass</title></rect>
-<text x="434" y="442" fill="#2ea043" font-size="12" text-anchor="start" font-weight="600">PASS</text>
-<rect x="604" y="427" width="20" height="20" rx="3" fill="#2ea043"><title>SI-4.aws-guardduty: pass</title></rect>
-<rect x="628" y="427" width="20" height="20" rx="3" fill="#da3633"><title>SI-4.azure-defender-plans: fail</title></rect>
-<text x="684" y="442" fill="#da3633" font-size="12" text-anchor="start" font-weight="600">FAIL</text>
-<text x="792" y="442" fill="#8b949e" font-size="11" text-anchor="start" font-weight="normal">1 rec</text>
-<rect x="871.0" y="427" width="36" height="20" rx="3" fill="#0c2d6b" stroke="#0c2d6b"/>
-<text x="889.0" y="442" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">1</text>
-<rect x="941.0" y="427" width="36" height="20" rx="3" fill="#388bfd" stroke="#388bfd"/>
-<text x="959.0" y="442" fill="#e6edf3" font-size="12" text-anchor="middle" font-weight="normal">3</text>
-<text x="24" y="480" fill="#8b949e" font-size="12" text-anchor="start" font-weight="600">Controls</text>
-<text x="354" y="480" fill="#e6edf3" font-size="12" text-anchor="start" font-weight="normal">8 pass, 1 fail, 2 manual, 1 accepted</text>
-<text x="604" y="480" fill="#e6edf3" font-size="12" text-anchor="start" font-weight="normal">3 pass, 8 fail, 1 manual, 0 accepted</text>
-<text x="24" y="502" fill="#8b949e" font-size="12" text-anchor="start" font-weight="600">Tests</text>
-<text x="354" y="502" fill="#e6edf3" font-size="12" text-anchor="start" font-weight="normal">24 pass, 1 fail, 2 manual, 1 accepted</text>
-<text x="604" y="502" fill="#e6edf3" font-size="12" text-anchor="start" font-weight="normal">14 pass, 12 fail, 2 manual, 0 accepted</text>
-<rect x="24" y="516" width="14" height="14" rx="3" fill="#2ea043"/>
-<text x="44" y="528" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">pass</text>
-<rect x="154" y="516" width="14" height="14" rx="3" fill="#da3633"/>
-<text x="174" y="528" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">fail</text>
-<rect x="284" y="516" width="14" height="14" rx="3" fill="#d29922"/>
-<text x="304" y="528" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">risk accepted</text>
-<rect x="434" y="516" width="14" height="14" rx="3" fill="#6e7681"/>
-<text x="454" y="528" fill="#8b949e" font-size="12" text-anchor="start" font-weight="normal">manual (M = manual procedure)</text>
-<text x="994" y="528" fill="#8b949e" font-size="12" text-anchor="end" font-weight="normal">rec = failing evidence records; HIPAA/CIS = crosswalk references</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="582" viewBox="0 0 600 582" role="img" aria-label="Control coverage heatmap">
+<title>Control coverage heatmap, generated from evidence.json by tools/render_heatmap.py</title>
+<style>text{font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;font-stretch:condensed}</style>
+<rect x="0.5" y="0.5" width="599" height="581" fill="#ffffff" stroke="#111111"/>
+<rect x="0" y="0" width="600" height="4" fill="#1864ab"/>
+<text x="20" y="32" fill="#111111" font-size="19" text-anchor="start" font-weight="bold">NIST SP 800-53 Rev 5: result of every test, per control</text>
+<text x="20" y="54" fill="#555555" font-size="15" text-anchor="start" font-weight="normal">contoso-prod (synthetic), catalog 2026.12, 28 tests</text>
+<text x="20" y="90" fill="#555555" font-size="14" text-anchor="start" font-weight="bold">Control</text>
+<text x="112" y="90" fill="#555555" font-size="14" text-anchor="start" font-weight="bold">As of 2026-11-02</text>
+<text x="294" y="90" fill="#555555" font-size="14" text-anchor="start" font-weight="bold">As of 2026-12-01</text>
+<text x="502.0" y="90" fill="#555555" font-size="14" text-anchor="middle" font-weight="bold">HIPAA</text>
+<text x="554.0" y="90" fill="#555555" font-size="14" text-anchor="middle" font-weight="bold">CIS</text>
+<line x1="20" y1="103.5" x2="580" y2="103.5" stroke="#111111"/>
+<line x1="103.5" y1="74" x2="103.5" y2="464" stroke="#d0d0d0"/>
+<line x1="285.5" y1="74" x2="285.5" y2="464" stroke="#d0d0d0"/>
+<line x1="467.5" y1="74" x2="467.5" y2="464" stroke="#d0d0d0"/>
+<g><title>AC-2 Account Management</title><text x="20" y="125" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">AC-2</text></g>
+<rect x="112.5" y="108.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AC-2.azure-orphaned-assignments: pass</title></rect>
+<text x="123.0" y="125" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="108.5" width="21" height="21" fill="#ffffff" stroke="#111111"><title>AC-2.access-review-signoff: manual</title></rect>
+<text x="148.0" y="125" fill="#111111" font-size="14" text-anchor="middle" font-weight="bold">M</text>
+<text x="193" y="125" fill="#555555" font-size="15" text-anchor="start" font-weight="normal">MANUAL</text>
+<rect x="294.5" y="108.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>AC-2.azure-orphaned-assignments: fail</title></rect>
+<text x="305.0" y="125" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="319.5" y="108.5" width="21" height="21" fill="#ffffff" stroke="#111111"><title>AC-2.access-review-signoff: manual</title></rect>
+<text x="330.0" y="125" fill="#111111" font-size="14" text-anchor="middle" font-weight="bold">M</text>
+<text x="375" y="125" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="125" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="125" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<line x1="20" y1="133.5" x2="580" y2="133.5" stroke="#d0d0d0"/>
+<g><title>AC-2(3) Account Management | Disable Accounts</title><text x="20" y="155" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">AC-2(3)</text></g>
+<rect x="112.5" y="138.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AC-2(3).entra-inactive-users: pass</title></rect>
+<text x="123.0" y="155" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="138.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AC-2(3).aws-unused-credentials: pass</title></rect>
+<text x="148.0" y="155" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="155" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="138.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>AC-2(3).entra-inactive-users: fail</title></rect>
+<text x="305.0" y="155" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="319.5" y="138.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>AC-2(3).aws-unused-credentials: fail</title></rect>
+<text x="330.0" y="155" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<text x="375" y="155" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="155" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="155" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<line x1="20" y1="163.5" x2="580" y2="163.5" stroke="#d0d0d0"/>
+<g><title>AC-6 Least Privilege</title><text x="20" y="185" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">AC-6</text></g>
+<rect x="112.5" y="168.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AC-6.azure-owner-count: pass</title></rect>
+<text x="123.0" y="185" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="168.5" width="21" height="21" fill="#9ec0e3" stroke="#9ec0e3"><title>AC-6.aws-no-direct-admin: risk_accepted</title></rect>
+<text x="148.0" y="185" fill="#111111" font-size="14" text-anchor="middle" font-weight="bold">R</text>
+<text x="193" y="185" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">ACCEPTED</text>
+<rect x="294.5" y="168.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>AC-6.azure-owner-count: fail</title></rect>
+<text x="305.0" y="185" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="319.5" y="168.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>AC-6.aws-no-direct-admin: fail</title></rect>
+<text x="330.0" y="185" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<text x="375" y="185" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="185" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">2</text>
+<text x="554.0" y="185" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<line x1="20" y1="193.5" x2="580" y2="193.5" stroke="#d0d0d0"/>
+<g><title>AC-6(5) Least Privilege | Privileged Accounts</title><text x="20" y="215" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">AC-6(5)</text></g>
+<rect x="112.5" y="198.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AC-6(5).azure-dedicated-admin-accounts: pass</title></rect>
+<text x="123.0" y="215" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="198.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AC-6(5).aws-root-no-access-keys: pass</title></rect>
+<text x="148.0" y="215" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="215" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="198.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>AC-6(5).azure-dedicated-admin-accounts: fail</title></rect>
+<text x="305.0" y="215" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="319.5" y="198.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AC-6(5).aws-root-no-access-keys: pass</title></rect>
+<text x="330.0" y="215" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="375" y="215" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="215" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="215" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<line x1="20" y1="223.5" x2="580" y2="223.5" stroke="#d0d0d0"/>
+<g><title>IA-2(1) Identification and Authentication | Multi-factor Authentication to Privileged Accounts</title><text x="20" y="245" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">IA-2(1)</text></g>
+<rect x="112.5" y="228.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-2(1).entra-admins-mfa-registered: pass</title></rect>
+<text x="123.0" y="245" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="228.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-2(1).entra-ca-mfa-admins: pass</title></rect>
+<text x="148.0" y="245" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="162.5" y="228.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-2(1).aws-root-mfa: pass</title></rect>
+<text x="173.0" y="245" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="245" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="228.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>IA-2(1).entra-admins-mfa-registered: fail</title></rect>
+<text x="305.0" y="245" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="319.5" y="228.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>IA-2(1).entra-ca-mfa-admins: fail</title></rect>
+<text x="330.0" y="245" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="344.5" y="228.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-2(1).aws-root-mfa: pass</title></rect>
+<text x="355.0" y="245" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="375" y="245" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="245" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="245" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">2</text>
+<line x1="20" y1="253.5" x2="580" y2="253.5" stroke="#d0d0d0"/>
+<g><title>IA-5 Authenticator Management</title><text x="20" y="275" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">IA-5</text></g>
+<rect x="112.5" y="258.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-5.aws-password-policy: pass</title></rect>
+<text x="123.0" y="275" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="258.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-5.aws-access-key-rotation: pass</title></rect>
+<text x="148.0" y="275" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="162.5" y="258.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-5.aws-single-active-key: pass</title></rect>
+<text x="173.0" y="275" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="275" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="258.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>IA-5.aws-password-policy: pass</title></rect>
+<text x="305.0" y="275" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="319.5" y="258.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>IA-5.aws-access-key-rotation: fail</title></rect>
+<text x="330.0" y="275" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="344.5" y="258.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>IA-5.aws-single-active-key: fail</title></rect>
+<text x="355.0" y="275" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<text x="375" y="275" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="275" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="275" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">4</text>
+<line x1="20" y1="283.5" x2="580" y2="283.5" stroke="#d0d0d0"/>
+<g><title>AU-2 Event Logging</title><text x="20" y="305" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">AU-2</text></g>
+<rect x="112.5" y="288.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-2.aws-cloudtrail-multiregion: pass</title></rect>
+<text x="123.0" y="305" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="288.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-2.azure-activity-log-export: pass</title></rect>
+<text x="148.0" y="305" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="305" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="288.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-2.aws-cloudtrail-multiregion: pass</title></rect>
+<text x="305.0" y="305" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="319.5" y="288.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-2.azure-activity-log-export: pass</title></rect>
+<text x="330.0" y="305" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="375" y="305" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<text x="502.0" y="305" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="305" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">3</text>
+<line x1="20" y1="313.5" x2="580" y2="313.5" stroke="#d0d0d0"/>
+<g><title>AU-9 Protection of Audit Information</title><text x="20" y="335" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">AU-9</text></g>
+<rect x="112.5" y="318.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-9.aws-cloudtrail-log-validation: pass</title></rect>
+<text x="123.0" y="335" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="318.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-9.aws-cloudtrail-kms: pass</title></rect>
+<text x="148.0" y="335" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="162.5" y="318.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-9.aws-trail-bucket-not-public: pass</title></rect>
+<text x="173.0" y="335" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="335" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="318.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>AU-9.aws-cloudtrail-log-validation: fail</title></rect>
+<text x="305.0" y="335" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="319.5" y="318.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-9.aws-cloudtrail-kms: pass</title></rect>
+<text x="330.0" y="335" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="344.5" y="318.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>AU-9.aws-trail-bucket-not-public: pass</title></rect>
+<text x="355.0" y="335" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="375" y="335" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="335" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="335" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">2</text>
+<line x1="20" y1="343.5" x2="580" y2="343.5" stroke="#d0d0d0"/>
+<g><title>CM-2 Baseline Configuration</title><text x="20" y="365" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">CM-2</text></g>
+<rect x="112.5" y="348.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>CM-2.aws-config-recorder: pass</title></rect>
+<text x="123.0" y="365" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="348.5" width="21" height="21" fill="#ffffff" stroke="#111111"><title>CM-2.baseline-approved: manual</title></rect>
+<text x="148.0" y="365" fill="#111111" font-size="14" text-anchor="middle" font-weight="bold">M</text>
+<text x="193" y="365" fill="#555555" font-size="15" text-anchor="start" font-weight="normal">MANUAL</text>
+<rect x="294.5" y="348.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>CM-2.aws-config-recorder: pass</title></rect>
+<text x="305.0" y="365" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="319.5" y="348.5" width="21" height="21" fill="#ffffff" stroke="#111111"><title>CM-2.baseline-approved: manual</title></rect>
+<text x="330.0" y="365" fill="#111111" font-size="14" text-anchor="middle" font-weight="bold">M</text>
+<text x="375" y="365" fill="#555555" font-size="15" text-anchor="start" font-weight="normal">MANUAL</text>
+<text x="502.0" y="365" fill="#555555" font-size="15" text-anchor="middle" font-weight="normal">-</text>
+<text x="554.0" y="365" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<line x1="20" y1="373.5" x2="580" y2="373.5" stroke="#d0d0d0"/>
+<g><title>CM-6 Configuration Settings</title><text x="20" y="395" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">CM-6</text></g>
+<rect x="112.5" y="378.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>CM-6.azure-policy-baseline: fail</title></rect>
+<text x="123.0" y="395" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<rect x="137.5" y="378.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>CM-6.azure-storage-secure-transfer: pass</title></rect>
+<text x="148.0" y="395" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="162.5" y="378.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>CM-6.aws-s3-block-public-access: pass</title></rect>
+<text x="173.0" y="395" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="395" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<rect x="294.5" y="378.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>CM-6.azure-policy-baseline: pass</title></rect>
+<text x="305.0" y="395" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="319.5" y="378.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>CM-6.azure-storage-secure-transfer: pass</title></rect>
+<text x="330.0" y="395" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="344.5" y="378.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>CM-6.aws-s3-block-public-access: pass</title></rect>
+<text x="355.0" y="395" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="375" y="395" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<text x="502.0" y="395" fill="#555555" font-size="15" text-anchor="middle" font-weight="normal">-</text>
+<text x="554.0" y="395" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">3</text>
+<line x1="20" y1="403.5" x2="580" y2="403.5" stroke="#d0d0d0"/>
+<g><title>SC-28 Protection of Information at Rest</title><text x="20" y="425" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">SC-28</text></g>
+<rect x="112.5" y="408.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>SC-28.aws-s3-encryption: pass</title></rect>
+<text x="123.0" y="425" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="408.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>SC-28.azure-storage-encryption: pass</title></rect>
+<text x="148.0" y="425" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="425" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="408.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>SC-28.aws-s3-encryption: pass</title></rect>
+<text x="305.0" y="425" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="319.5" y="408.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>SC-28.azure-storage-encryption: pass</title></rect>
+<text x="330.0" y="425" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="375" y="425" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<text x="502.0" y="425" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="425" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<line x1="20" y1="433.5" x2="580" y2="433.5" stroke="#d0d0d0"/>
+<g><title>SI-4 System Monitoring</title><text x="20" y="455" fill="#111111" font-size="16" text-anchor="start" font-weight="bold">SI-4</text></g>
+<rect x="112.5" y="438.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>SI-4.aws-guardduty: pass</title></rect>
+<text x="123.0" y="455" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="137.5" y="438.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>SI-4.azure-defender-plans: pass</title></rect>
+<text x="148.0" y="455" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<text x="193" y="455" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">PASS</text>
+<rect x="294.5" y="438.5" width="21" height="21" fill="#e8f0f8" stroke="#e8f0f8"><title>SI-4.aws-guardduty: pass</title></rect>
+<text x="305.0" y="455" fill="#1864ab" font-size="14" text-anchor="middle" font-weight="bold">P</text>
+<rect x="319.5" y="438.5" width="21" height="21" fill="#1864ab" stroke="#1864ab"><title>SI-4.azure-defender-plans: fail</title></rect>
+<text x="330.0" y="455" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+<text x="375" y="455" fill="#1864ab" font-size="15" text-anchor="start" font-weight="bold">FAIL</text>
+<text x="502.0" y="455" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">1</text>
+<text x="554.0" y="455" fill="#111111" font-size="15" text-anchor="middle" font-weight="normal">3</text>
+<line x1="20" y1="463.5" x2="580" y2="463.5" stroke="#d0d0d0"/>
+<line x1="20" y1="463.5" x2="580" y2="463.5" stroke="#111111"/>
+<text x="20" y="488" fill="#555555" font-size="14" text-anchor="start" font-weight="bold">Controls</text>
+<text x="112" y="488" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">8 P, 1 F, 2 M, 1 R</text>
+<text x="294" y="488" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">3 P, 8 F, 1 M, 0 R</text>
+<text x="20" y="510" fill="#555555" font-size="14" text-anchor="start" font-weight="bold">Tests</text>
+<text x="112" y="510" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">24 P, 1 F, 2 M, 1 R</text>
+<text x="294" y="510" fill="#111111" font-size="15" text-anchor="start" font-weight="normal">14 P, 12 F, 2 M, 0 R</text>
+<rect x="20.5" y="530.5" width="19" height="19" fill="#e8f0f8" stroke="#e8f0f8"/>
+<text x="30" y="546" fill="#1864ab" font-size="13" text-anchor="middle" font-weight="bold">P</text>
+<text x="45" y="546" fill="#555555" font-size="14" text-anchor="start" font-weight="normal">pass</text>
+<rect x="90.5" y="530.5" width="19" height="19" fill="#1864ab" stroke="#1864ab"/>
+<text x="100" y="546" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">F</text>
+<text x="115" y="546" fill="#555555" font-size="14" text-anchor="start" font-weight="normal">fail</text>
+<rect x="152.5" y="530.5" width="19" height="19" fill="#9ec0e3" stroke="#9ec0e3"/>
+<text x="162" y="546" fill="#111111" font-size="13" text-anchor="middle" font-weight="bold">R</text>
+<text x="177" y="546" fill="#555555" font-size="14" text-anchor="start" font-weight="normal">risk accepted</text>
+<rect x="274.5" y="530.5" width="19" height="19" fill="#ffffff" stroke="#111111"/>
+<text x="284" y="546" fill="#111111" font-size="13" text-anchor="middle" font-weight="bold">M</text>
+<text x="299" y="546" fill="#555555" font-size="14" text-anchor="start" font-weight="normal">manual</text>
+<text x="580" y="546" fill="#555555" font-size="14" text-anchor="end" font-weight="normal">HIPAA/CIS: crosswalk refs</text>
 </svg>
