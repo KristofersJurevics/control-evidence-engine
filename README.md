@@ -1,6 +1,6 @@
 # Control Evidence Engine (`cee`)
 
-[![ci](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml)
+[![ci](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml) [![license](https://img.shields.io/github/license/Saivignesh-1177/control-evidence-engine)](LICENSE)
 
 > A control you can't evidence is an opinion.
 
