@@ -19,8 +19,8 @@
 <clipPath id="c53"><rect x="16" y="1036" height="19" width="0"><animate attributeName="width" values="0;0;279.2;279.2" keyTimes="0;0.74981;0.77703;1" dur="29.97s" repeatCount="indefinite"/></rect></clipPath>
 </defs>
 <text x="16" y="44" clip-path="url(#c0)"><tspan fill="#1864ab">$ </tspan><tspan fill="#ffffff">python -m cee run examples/baseline --exceptions examples/exceptions.json </tspan></text>
-<text x="16" y="63" clip-path="url(#c1)"><tspan fill="#1864ab">--</tspan><tspan fill="#ffffff">out out/baseline --ledger out/ledger.jsonl</tspan></text>
-<text x="16" y="82" fill="#d0d0d0" opacity="0">contoso-prod (synthetic)  as of 2026-11-02T06:00:00Z  run 20261207T192748Z-5<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.13529;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
+<text x="16" y="63" clip-path="url(#c1)"><tspan fill="#1864ab"></tspan><tspan fill="#ffffff">--out out/baseline --ledger out/ledger.jsonl</tspan></text>
+<text x="16" y="82" fill="#d0d0d0" opacity="0">contoso-prod (synthetic)  as of 2026-11-02T06:00:00Z  run 20261207T193857Z-5<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.13529;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="101" fill="#d0d0d0" opacity="0">0d35f0e<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.13641;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="120" fill="#d0d0d0" opacity="0">snapshots: 15 hashed  |  catalog 2026.12  |  exceptions: 2<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.13752;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="139" fill="#d0d0d0" opacity="0">  AC-2      MANUAL         Account Management<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.13863;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
@@ -38,14 +38,14 @@
 <text x="16" y="367" fill="#8fd18f" opacity="0">  SI-4      PASS           System Monitoring<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15198;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="386" fill="#d0d0d0" opacity="0">controls: 8 pass, 1 fail, 2 manual, 1 risk accepted<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15309;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="405" fill="#d0d0d0" opacity="0">exception EXC-002: invalid (missing justification, approved_by)<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15420;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
-<text x="16" y="424" fill="#d0d0d0" opacity="0">evidence pack: out/baseline/  run log head 671d990b0f1be4a4...<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15531;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
+<text x="16" y="424" fill="#d0d0d0" opacity="0">evidence pack: out/baseline/  run log head 82a12f822bb47fb1...<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15531;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="443" clip-path="url(#c21)"><tspan fill="#1864ab">$ </tspan><tspan fill="#ffffff">python -m cee run examples/drifted --exceptions examples/exceptions.json -</tspan></text>
-<text x="16" y="462" clip-path="url(#c22)"><tspan fill="#1864ab">-o</tspan><tspan fill="#ffffff">ut out/drifted --ledger out/ledger.jsonl</tspan></text>
-<text x="16" y="481" fill="#6e6e6e" opacity="0">[... 14 more lines, see full output in the repo ...]<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.30664;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
+<text x="16" y="462" clip-path="url(#c22)"><tspan fill="#1864ab"></tspan><tspan fill="#ffffff">-out out/drifted --ledger out/ledger.jsonl</tspan></text>
+<text x="16" y="481" fill="#6e6e6e" opacity="0">[... 14 more lines, run the command to see all ...]<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.30664;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="500" fill="#d0d0d0" opacity="0">controls: 3 pass, 8 fail, 1 manual, 0 risk accepted<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.30776;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="519" fill="#d0d0d0" opacity="0">exception EXC-001: expired (expired 2026-11-30)<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.30887;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="538" fill="#d0d0d0" opacity="0">exception EXC-002: invalid (missing justification, approved_by)<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.30998;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
-<text x="16" y="557" fill="#d0d0d0" opacity="0">evidence pack: out/drifted/  run log head c110e04d4cec7181...<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.31109;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
+<text x="16" y="557" fill="#d0d0d0" opacity="0">evidence pack: out/drifted/  run log head 1465d741094d76b0...<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.31109;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="576" clip-path="url(#c28)"><tspan fill="#1864ab">$ </tspan><tspan fill="#ffffff">python -m cee drift out/baseline/evidence.json out/drifted/evidence.json</tspan></text>
 <text x="16" y="595" fill="#d0d0d0" opacity="0">Drift: contoso-prod (synthetic) (2026-11-02T06:00:00Z) -&gt; contoso-prod (synt<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.42379;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="614" fill="#d0d0d0" opacity="0">hetic) (2026-12-01T06:00:00Z)<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.42490;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
@@ -58,9 +58,9 @@
 <text x="16" y="747" fill="#d0d0d0" opacity="0">  AC-2(3)            pass -&gt; fail          regressed<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.43269;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="766" fill="#d0d0d0" opacity="0">      AC-2(3).entra-inactive-users: pass -&gt; fail<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.43380;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="785" fill="#d0d0d0" opacity="0">        + carol.diaz@contoso.example<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.43491;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
-<text x="16" y="804" fill="#6e6e6e" opacity="0">[... 31 more lines, see full output in the repo ...]<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.43603;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
+<text x="16" y="804" fill="#6e6e6e" opacity="0">[... 31 more lines, run the command to see all ...]<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.43603;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="823" clip-path="url(#c41)"><tspan fill="#1864ab">$ </tspan><tspan fill="#ffffff">python -m cee verify out/drifted --snapshots examples/drifted --ledger out</tspan></text>
-<text x="16" y="842" clip-path="url(#c42)"><tspan fill="#1864ab">/l</tspan><tspan fill="#ffffff">edger.jsonl</tspan></text>
+<text x="16" y="842" clip-path="url(#c42)"><tspan fill="#1864ab"></tspan><tspan fill="#ffffff">/ledger.jsonl</tspan></text>
 <text x="16" y="861" fill="#8fd18f" opacity="0">  ok   run log: 63 entries, chain intact<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.56190;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="880" fill="#8fd18f" opacity="0">  ok   evidence.json: hash matches run log<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.56301;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="899" fill="#8fd18f" opacity="0">  ok   report.html: hash matches run log<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.56412;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
@@ -70,7 +70,7 @@
 <text x="16" y="975" fill="#8fd18f" opacity="0">  ok   ledger: run found, 2 run(s), chain intact<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.56857;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="994" fill="#d0d0d0" opacity="0">VERIFIED<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.56968;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="1013" clip-path="url(#c51)"><tspan fill="#1864ab">$ </tspan><tspan fill="#ffffff">cp -r out/baseline out/edited &amp;&amp; sed -i '0,/"status": "fail"/s//"status": </tspan></text>
-<text x="16" y="1032" clip-path="url(#c52)"><tspan fill="#1864ab">"p</tspan><tspan fill="#ffffff">ass"/' out/edited/evidence.json</tspan></text>
+<text x="16" y="1032" clip-path="url(#c52)"><tspan fill="#1864ab"></tspan><tspan fill="#ffffff">"pass"/' out/edited/evidence.json</tspan></text>
 <text x="16" y="1051" clip-path="url(#c53)"><tspan fill="#1864ab">$ </tspan><tspan fill="#ffffff">python -m cee verify out/edited</tspan></text>
 <text x="16" y="1070" fill="#8fd18f" opacity="0">  ok   run log: 63 entries, chain intact<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.78870;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>
 <text x="16" y="1089" fill="#8fd18f" opacity="0">  ok   report.html: hash matches run log<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.78982;1" calcMode="discrete" dur="29.97s" repeatCount="indefinite"/></text>

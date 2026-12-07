@@ -76,7 +76,7 @@ def cut(lines: list[str], n: int, keep: str) -> list[str]:
     if n <= 0 or len(lines) <= n:
         return lines
     hidden = len(lines) - n
-    note = f"[... {hidden} more lines, see full output in the repo ...]"
+    note = f"[... {hidden} more lines, run the command to see all ...]"
     if keep == "tail":
         return [note] + lines[-n:]
     if keep == "both":
@@ -120,7 +120,7 @@ def main() -> int:
         typed = prompt + step["cmd"]
         dur = max(0.4, len(step["cmd"]) / TYPE_CPS)
         for i, seg in enumerate(wrap(typed, cols)):
-            rows.append(("cmd", seg, t, t + dur))
+            rows.append(("cmd" if i == 0 else "cmd+", seg, t, t + dur))
         t += dur + PAUSE_AFTER_CMD
         shown = cut(out, int(step.get("max_lines", 20)), step.get("keep", "head"))
         for ln in shown:
@@ -157,14 +157,14 @@ def main() -> int:
     for i, (kind, text, start, end) in enumerate(rows):
         y = TOP + LINE_H * i
         vis = f'<animate attributeName="opacity" values="0;1;1" keyTimes="0;{kt(start)};1" calcMode="discrete" dur="{total:.2f}s" repeatCount="indefinite"/>'
-        if kind == "cmd":
+        if kind in ("cmd", "cmd+"):
             w = len(text) * CHAR_W + 2
             clips.append(
                 f'<clipPath id="c{i}"><rect x="{PAD_X}" y="{y - 15}" height="{LINE_H}" width="0">'
                 f'<animate attributeName="width" values="0;0;{w:.1f};{w:.1f}" keyTimes="0;{kt(start)};{kt(end)};1" dur="{total:.2f}s" repeatCount="indefinite"/>'
                 f"</rect></clipPath>"
             )
-            p = len(prompt)
+            p = len(prompt) if kind == "cmd" else 0
             body.append(
                 f'<text x="{PAD_X}" y="{y}" clip-path="url(#c{i})">'
                 f'<tspan fill="{accent}">{escape(text[:p])}</tspan><tspan fill="#ffffff">{escape(text[p:])}</tspan></text>'
