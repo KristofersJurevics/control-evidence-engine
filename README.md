@@ -1,22 +1,20 @@
 # Control Evidence Engine (`cee`)
 
-[![ci](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml) [![license](https://img.shields.io/github/license/Saivignesh-1177/control-evidence-engine)](LICENSE)
+Turn offline Azure, Entra ID and AWS configuration snapshots into a tamper-evident audit evidence pack for
+12 NIST SP 800-53 controls, with drift between runs, an exceptions register and an access review.
+
+[![ci](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/control-evidence-engine/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/Saivignesh-1177/control-evidence-engine)](https://github.com/Saivignesh-1177/control-evidence-engine/releases)
+[![license](https://img.shields.io/github/license/Saivignesh-1177/control-evidence-engine)](LICENSE)
+![python](https://img.shields.io/badge/python-3.9%2B%2C%20stdlib%20only-3776ab)
+
+![Control coverage heatmap: 12 NIST 800-53 controls, one square per test, for a baseline run and a run 29 days later](docs/demo/coverage-heatmap.svg)
+
+*Generated from the two evidence packs in [`sample-output/`](sample-output) by
+[`tools/render_heatmap.py`](tools/render_heatmap.py). CI regenerates it from a fresh run and fails if it
+differs. Same environment, 29 days apart: 8 controls regressed and CM-6 was fixed.*
 
 > A control you can't evidence is an opinion.
-
-**Problem:** at audit time most teams hand over a folder of screenshots. A screenshot shows one screen at
-one moment. It does not say which resources were in scope, it cannot be re-checked, and nobody can tell
-whether it was taken last week or edited since. The auditor samples, the engineer re-takes screenshots,
-and the same questions come back next year.
-
-**What this does:** `cee` is GRC as code. It reads offline JSON/CSV snapshots of an Azure, Entra ID and
-AWS environment, runs automated tests mapped to 12 NIST SP 800-53 Rev 5 controls, and writes an
-**evidence pack**: the result per control, every record that drove it, the SHA-256 of every input file,
-and a hash-chained run log so an edited result is detectable. It also produces an access review
-worksheet, applies a risk-accepted exceptions register with expiry dates, and diffs two runs to show
-drift.
-
-Stdlib-only Python 3.9+. No cloud calls, no credentials, nothing to install.
 
 | | |
 |---|---|
@@ -24,8 +22,9 @@ Stdlib-only Python 3.9+. No cloud calls, no credentials, nothing to install.
 | **Tests** | 26 automated check functions + 2 manual procedures, over 15 snapshot types |
 | **Crosswalks** | CIS AWS Foundations v3.0.0, CIS Azure Foundations (by title), HIPAA Security Rule |
 | **Outputs** | `evidence.json`, single-file `report.html`, `summary.md`, `access_review.csv`, `run-log.jsonl` |
+| **Needs** | Python 3.9+. No dependencies, no cloud calls, no credentials |
 
-## Quickstart
+## Quickstart (about 15 seconds)
 
 ```bash
 git clone https://github.com/Saivignesh-1177/control-evidence-engine.git && cd control-evidence-engine
@@ -36,10 +35,106 @@ python -m cee verify out/drifted --snapshots examples/drifted --ledger out/ledge
 python -m unittest -v
 ```
 
-Open `out/baseline/report.html` in a browser. A committed copy of both packs is in
+On Windows use `python` or `py`, on macOS/Linux `python3` if `python` is not on your path. Nothing to
+`pip install`. You can paste the block as is. Expect two non-zero exit codes on the way: `run` exits 1
+when any control fails and `drift` exits 1 when any control regressed, and both happen on purpose with
+this example data. That exit code is what you would gate a pipeline on.
+
+Then open `out/baseline/report.html` in a browser. A committed copy of both packs is in
 [`sample-output/`](sample-output).
 
+I timed this from a clean clone in a fresh virtualenv (Python 3.13, Windows 11): 14.3 seconds wall
+clock for the clone, both runs, drift, verify and the 38 unit tests.
+
 ## Demo
+
+![Terminal recording of cee run, drift, verify and a tamper check](docs/demo/demo.svg)
+
+The animation above is not typed by hand. [`tools/render_demo.py`](tools/render_demo.py) runs the
+commands in [`docs/demo/demo.json`](docs/demo/demo.json), captures their real output and exit codes,
+and draws the SVG. Long outputs are cut and the cut is marked. Regenerate with
+`python tools/render_demo.py docs/demo/demo.json`.
+
+## Results
+
+Numbers from rerunning the quickstart commands on the bundled example data. The per-command times are
+wall clock including Python start-up, recorded by `tools/render_demo.py` while it rendered the demo.
+
+| | Baseline (as of 2026-11-02) | Drifted (as of 2026-12-01) |
+|---|---|---|
+| Snapshot files hashed | 15 | 15 |
+| Tests run (automated + manual) | 28 | 28 |
+| Evidence records written (one per resource examined) | 68 | 76 |
+| Failing records not covered by an exception | 2 | 13 |
+| Controls pass / fail / manual / risk accepted | 8 / 1 / 2 / 1 | 3 / 8 / 1 / 0 |
+| Tests pass / fail / manual / risk accepted | 24 / 1 / 2 / 1 | 14 / 12 / 2 / 0 |
+| Access review rows / flagged | 15 / 1 | 16 / 5 |
+| Run log entries (hash chained) | 63 | 63 |
+| `cee run` time | 0.9 s | 1.5 s |
+
+| Check | Result |
+|---|---|
+| `cee drift baseline drifted` | 8 controls regressed, 1 improved, 0.7 s |
+| `cee verify` on the untouched drifted pack, with snapshots and ledger | `VERIFIED`, 7 checks ok, 0.7 s |
+| `cee verify` after changing one `"status": "fail"` to `"pass"` in `evidence.json` | `TAMPERING OR CORRUPTION DETECTED`, exit 1 |
+| Exceptions register | EXC-001 applied in the baseline, expired by the drifted run; EXC-002 rejected (no justification or approver) |
+| `python -m unittest` | 38 tests, all pass, 1.4 to 2.7 s across my reruns |
+
+These are results on synthetic data I built (see Limitations). They show the engine behaves as designed;
+they are not a measurement of any real environment.
+
+## Why this exists
+
+At audit time most teams hand over a folder of screenshots. A screenshot shows one screen at one
+moment. It does not say which resources were in scope, it cannot be re-checked, and nobody can tell
+whether it was taken last week or edited since. The auditor samples, the engineer re-takes screenshots,
+and the same questions come back next year.
+
+`cee` is GRC as code. It reads offline JSON/CSV snapshots of an Azure, Entra ID and AWS environment, runs
+automated tests mapped to 12 NIST SP 800-53 Rev 5 controls, and writes an **evidence pack**: the result
+per control, every record that drove it, the SHA-256 of every input file, and a hash-chained run log so
+an edited result is detectable. It also produces an access review worksheet, applies a risk-accepted
+exceptions register with expiry dates, and diffs two runs to show drift.
+
+## How it compares
+
+I built this to understand and show the evidence side of continuous control monitoring, not to compete
+with scanners. The honest comparison is about scope:
+
+| Tool | What it does | Where `cee` differs |
+|---|---|---|
+| [Prowler](https://github.com/prowler-cloud/prowler) | Open-source scanner that calls cloud APIs with your credentials and runs a large library of checks for AWS, Azure, GCP and Kubernetes, with mappings to many compliance frameworks | Prowler has far broader check coverage. `cee` makes no API calls, covers 12 controls, and focuses on what happens after the check: per-resource evidence records, input hashes, a hash-chained run log, exceptions with expiry, and drift between runs |
+| [Steampipe](https://github.com/turbot/steampipe) / Powerpipe compliance mods | SQL over live cloud APIs, with benchmark mods for frameworks such as CIS, NIST 800-53 and HIPAA | Same difference: live queries and broad benchmarks there; offline, reproducible snapshots and a tamper-evident pack here |
+| [compliance-trestle](https://github.com/oscal-compass/compliance-trestle) and other OSCAL tooling | Authoring and managing OSCAL documents (catalogs, profiles, SSPs, assessment results) as code | `cee` does not produce OSCAL yet (it is on the roadmap). It evaluates configuration; trestle manages the compliance documents around it. They would fit together |
+| Vanta, Drata and similar commercial platforms | Hosted continuous compliance: integrations, policy management, auditor access, many frameworks | `cee` is a local CLI with no service, no integrations and no auditor portal. What it shows is the mechanism, in under 1,900 lines of Python you can read |
+
+Nothing above is a benchmark. I have not compared results or speed against these tools.
+
+## When not to use it
+
+- You need coverage across hundreds of checks today. Use Prowler or Steampipe and keep their output as evidence.
+- You need live, continuous monitoring. `cee` evaluates snapshots someone collected; there is no collector in this repo yet.
+- You need evidence that is signed or attested by a third party. The hash chain detects edits but there is no signing yet.
+- You need OSCAL output for a FedRAMP package. Not implemented.
+- Your estate spans many AWS accounts, regions or Azure subscriptions. The examples cover one of each.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  snap["snapshot folder<br/>15 JSON/CSV files"] -->|SHA-256 per file| eng["engine.evaluate()<br/>clock = collected_at"]
+  cat["catalog.json<br/>12 controls, 28 tests"] --> eng
+  exc["exceptions.json"] --> eng
+  eng --> pack["evidence pack<br/>evidence.json, report.html,<br/>summary.md, access_review.csv,<br/>run-log.jsonl"]
+  pack --> ledger["ledger.jsonl"]
+  pack --> drift["cee drift"]
+  pack --> verify["cee verify"]
+```
+
+More diagrams (status roll-up, integrity sequence, module map) in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Demo, step by step
 
 Two synthetic snapshots of the same environment, taken 29 days apart. The output below is pasted from
 a real run of the commands above (paths shortened to `sample-output/`).
@@ -49,7 +144,7 @@ baseline), one finding covered by a valid exception, and two controls that need 
 
 ```
 $ python -m cee run examples/baseline --exceptions examples/exceptions.json --out sample-output/baseline --ledger sample-output/ledger.jsonl
-contoso-prod (synthetic)  as of 2026-11-02T06:00:00Z  run 20261207T062041Z-50d35f0e
+contoso-prod (synthetic)  as of 2026-11-02T06:00:00Z  run 20261207T191928Z-50d35f0e
 snapshots: 15 hashed  |  catalog 2026.12  |  exceptions: 2
   AC-2      MANUAL         Account Management
   AC-2(3)   PASS           Account Management | Disable Accounts
@@ -65,7 +160,7 @@ snapshots: 15 hashed  |  catalog 2026.12  |  exceptions: 2
   SI-4      PASS           System Monitoring
 controls: 8 pass, 1 fail, 2 manual, 1 risk accepted
 exception EXC-002: invalid (missing justification, approved_by)
-evidence pack: sample-output/baseline/  run log head 3468720e0cb88bf6...
+evidence pack: sample-output/baseline/  run log head c8d46f57d621eece...
 ```
 
 EXC-002 is in the register on purpose: it has no justification and no approver, so the engine refuses
@@ -211,6 +306,20 @@ out/baseline/
                       control result, the hash of each artifact, run.end
 ```
 
+```mermaid
+flowchart TB
+  subgraph pack["evidence pack (one folder per run)"]
+    ej["evidence.json<br/>per control: status, tests, evidence records,<br/>crosswalk; snapshot SHA-256s; run_log_head"]
+    rl["run-log.jsonl<br/>63 hash-chained entries"]
+    rh["report.html"]
+    sm["summary.md"]
+    ar["access_review.csv"]
+  end
+  rl -- "SHA-256 of each artifact" --> ej & rh & sm & ar
+  ej -- "records the chain head" --> rl
+  rl -- "final head" --> led["ledger.jsonl<br/>one chained entry per run"]
+```
+
 Each test result carries `evidence_sha256`, the hash of its own evidence records, and the same hash is
 written into the run log. `evidence.json` records the chain head after the last result, and the log
 records the hash of `evidence.json`. Edit either side and `verify` fails.
@@ -264,6 +373,8 @@ the run output and the report.
 | [`tests/`](tests) | 38 unit tests; every check has passing and failing fixtures |
 | [`docs/coverage.md`](docs/coverage.md) | Generated coverage and source commands |
 | [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) | How the code is organised, likely interview questions, exercises |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Data flow, status roll-up and integrity diagrams |
+| [`tools/`](tools) | `render_heatmap.py` and `render_demo.py`, which draw the README visuals from real runs |
 
 ## Next steps
 
@@ -271,3 +382,16 @@ the run output and the report.
 - [ ] Sign the ledger head (Sigstore or an Azure Key Vault key)
 - [ ] OSCAL assessment-results output
 - [ ] Multi-region and multi-subscription snapshots
+
+Some of these are broken down into [good first issues](https://github.com/Saivignesh-1177/control-evidence-engine/labels/good%20first%20issue).
+
+## Contributing
+
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md): it covers setup,
+how to add a check to a control, and how to regenerate the sample output and the README visuals. Please
+report security problems privately, as described in [SECURITY.md](SECURITY.md). This project follows the
+[Contributor Covenant](CODE_OF_CONDUCT.md).
+
+## License
+
+[MIT](LICENSE)

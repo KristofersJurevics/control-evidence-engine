@@ -40,3 +40,5 @@ jobs:
           python -m cee drift out/baseline/evidence.json out/drifted/evidence.json || true
           python -m cee verify out/baseline --snapshots examples/baseline --ledger out/ledger.jsonl
           python -m cee verify out/drifted  --snapshots examples/drifted  --ledger out/ledger.jsonl
+      - name: README heatmap matches a fresh run
+        run: python tools/render_heatmap.py out/baseline/evidence.json out/drifted/evidence.json --out docs/demo/coverage-heatmap.svg --check

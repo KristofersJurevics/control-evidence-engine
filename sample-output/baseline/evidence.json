@@ -1,7 +1,7 @@
 {
   "tool": {
     "name": "control-evidence-engine",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "framework": "NIST SP 800-53 Rev 5",
   "catalog_version": "2026.12",
@@ -1596,8 +1596,8 @@
       "reason": "missing justification, approved_by"
     }
   ],
-  "run_id": "20261207T062041Z-50d35f0e",
-  "generated_at": "2026-12-07T06:20:41Z",
+  "run_id": "20261207T191928Z-50d35f0e",
+  "generated_at": "2026-12-07T19:19:28Z",
   "inputs_sha256": "50d35f0e7089be2b3d9187d3b6a54a67354862c3c0753da34884abf593b90569",
   "snapshots": [
     {
@@ -1693,5 +1693,5 @@
   ],
   "catalog_sha256": "122a1e1aa851888f0cd360184cbf4a50182a2c368b3372a5fa09a2264061ab46",
   "exceptions_sha256": "53a34b34e720252f7f4826294cb985b135bb78ec8c0f4193db85b9b0cd6eb981",
-  "run_log_head": "1c5d9a969870de6226d5bf1d9370f7eebe1044d125ef8d8da68ae116a5cb4214"
+  "run_log_head": "dd2522a8febbe2a8dae5d656571fb00bdc33fa5cd9afee2ab1b80bc405069f27"
 }

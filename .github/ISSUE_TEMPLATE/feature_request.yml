@@ -1,0 +1,28 @@
+name: Feature request
+description: A new check, control, snapshot source, output format or CLI option.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: The audit question or engineering task you could not answer with the current tool.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to happen
+      description: For a new check, name the control (NIST SP 800-53 Rev 5 id), the snapshot it reads and the pass/fail rule.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Data source
+      description: The read-only CLI or API call that produces the input, and a trimmed sample with any real identifiers removed.
+      render: shell
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

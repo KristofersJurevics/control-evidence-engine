@@ -1,11 +1,11 @@
 # Control evidence summary: contoso-prod (synthetic)
 
-- Run: `20261207T062041Z-50d35f0e`
-- Snapshot as of: 2026-11-02T06:00:00Z  |  generated: 2026-12-07T06:20:41Z
+- Run: `20261207T191928Z-50d35f0e`
+- Snapshot as of: 2026-11-02T06:00:00Z  |  generated: 2026-12-07T19:19:28Z
 - Framework: NIST SP 800-53 Rev 5 (catalog 2026.12)
 - Controls: 8 pass, 1 fail, 2 manual, 1 risk accepted
 - Tests: 24 pass, 1 fail, 2 manual, 1 risk accepted
-- Run log head: `1c5d9a969870de6226d5bf1d9370f7eebe1044d125ef8d8da68ae116a5cb4214`
+- Run log head: `dd2522a8febbe2a8dae5d656571fb00bdc33fa5cd9afee2ab1b80bc405069f27`
 
 | Control | Title | Result | Failing records | HIPAA | CIS |
 |---|---|---|---|---|---|
