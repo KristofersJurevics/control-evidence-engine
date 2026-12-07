@@ -58,9 +58,9 @@ def cmd_drift(a) -> int:
     d = compare(old, new)
     print(to_text(d))
     if a.markdown:
-        Path(a.markdown).write_text(drift_md(d), encoding="utf-8")
+        Path(a.markdown).write_bytes(drift_md(d).encode("utf-8"))
     if a.json:
-        Path(a.json).write_text(json.dumps(d, indent=2) + "\n", encoding="utf-8")
+        Path(a.json).write_bytes((json.dumps(d, indent=2) + "\n").encode("utf-8"))
     return 1 if d["regressions"] else 0
 
 
