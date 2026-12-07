@@ -1,0 +1,1798 @@
+{
+  "tool": {
+    "name": "control-evidence-engine",
+    "version": "0.1.0"
+  },
+  "framework": "NIST SP 800-53 Rev 5",
+  "catalog_version": "2026.12",
+  "crosswalk_sources": {
+    "cis_aws": "CIS Amazon Web Services Foundations Benchmark v3.0.0 (recommendation numbers shift between versions; check against the version you are assessed on)",
+    "cis_azure": "CIS Microsoft Azure Foundations Benchmark (cited by recommendation title because numbering changed between v2 and v3)",
+    "hipaa": "HIPAA Security Rule, 45 CFR Part 164 Subpart C"
+  },
+  "environment": "contoso-prod (synthetic)",
+  "as_of": "2026-12-01T06:00:00Z",
+  "summary": {
+    "controls": {
+      "pass": 3,
+      "risk_accepted": 0,
+      "manual": 1,
+      "fail": 8
+    },
+    "tests": {
+      "pass": 14,
+      "risk_accepted": 0,
+      "manual": 2,
+      "fail": 12
+    }
+  },
+  "controls": [
+    {
+      "id": "AC-2",
+      "title": "Account Management",
+      "intent": "Accounts and their privileges are created, changed and removed through a managed process.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.308(a)(4)(ii)(C) Access establishment and modification"
+        ],
+        "cis": [
+          "CIS Azure: Ensure Guest Users Are Reviewed on a Regular Basis"
+        ]
+      },
+      "tests": [
+        {
+          "id": "AC-2.azure-orphaned-assignments",
+          "title": "No Azure role assignments point at deleted principals",
+          "cis": [],
+          "type": "automated",
+          "check": "azure_orphaned_role_assignments",
+          "params": {},
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "Owner @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -> adm-alice.nguyen@contoso.example",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "7c3e0002-1a2b-4c5d-8e9f-0a1b2c3d0002",
+                "principalType": "User",
+                "assignmentId": "a1b20001-0c0d-4e0f-9a1b-2c3d4e5f0001"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Owner @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -> grp-platform-admins",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "5d6e7f80-91a2-4b3c-8d4e-5f60718293a4",
+                "principalType": "Group",
+                "assignmentId": "a1b20002-0c0d-4e0f-9a1b-2c3d4e5f0002"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Contributor @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -> adm-bob.okafor@contoso.example",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "7c3e0004-1a2b-4c5d-8e9f-0a1b2c3d0004",
+                "principalType": "User",
+                "assignmentId": "a1b20003-0c0d-4e0f-9a1b-2c3d4e5f0003"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Reader @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -> auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "7c3e0007-1a2b-4c5d-8e9f-0a1b2c3d0007",
+                "principalType": "User",
+                "assignmentId": "a1b20004-0c0d-4e0f-9a1b-2c3d4e5f0004"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Contributor @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod -> sp-terraform-ci",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "6e7f8091-a2b3-4c4d-9e5f-60718293a4b5",
+                "principalType": "ServicePrincipal",
+                "assignmentId": "a1b20005-0c0d-4e0f-9a1b-2c3d4e5f0005"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Key Vault Secrets User @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.KeyVault/vaults/kv-claims-prod -> mi-claims-api",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "7f8091a2-b3c4-4d5e-8f60-718293a4b5c6",
+                "principalType": "ServicePrincipal",
+                "assignmentId": "a1b20006-0c0d-4e0f-9a1b-2c3d4e5f0006"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Storage Blob Data Reader @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.Storage/storageAccounts/stclaimsphi01 -> bob.okafor@contoso.example",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "7c3e0003-1a2b-4c5d-8e9f-0a1b2c3d0003",
+                "principalType": "User",
+                "assignmentId": "a1b20007-0c0d-4e0f-9a1b-2c3d4e5f0007"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Owner @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -> bob.okafor@contoso.example",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "7c3e0003-1a2b-4c5d-8e9f-0a1b2c3d0003",
+                "principalType": "User",
+                "assignmentId": "a1b20008-0c0d-4e0f-9a1b-2c3d4e5f0008"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Owner @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -> auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com",
+              "ok": true,
+              "detail": "principal resolves",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "7c3e0007-1a2b-4c5d-8e9f-0a1b2c3d0007",
+                "principalType": "User",
+                "assignmentId": "a1b20009-0c0d-4e0f-9a1b-2c3d4e5f0009"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Contributor @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod -> 0d9c8b7a-6f5e-4d3c-9b2a-1f0e9d8c7b6a",
+              "ok": false,
+              "detail": "principal no longer exists; remove the assignment",
+              "source": "azure_role_assignments",
+              "observed": {
+                "principalId": "0d9c8b7a-6f5e-4d3c-9b2a-1f0e9d8c7b6a",
+                "principalType": "Unknown",
+                "assignmentId": "a1b2000a-0c0d-4e0f-9a1b-2c3d4e5f000a"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "0a9e98e2f8b95b6123736095fd2294f7b3e651ae4066de00d32c2b732a7ae768",
+          "records": 10,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "AC-2.access-review-signoff",
+          "title": "Periodic access review completed and signed off",
+          "cis": [
+            "CIS Azure: Ensure Guest Users Are Reviewed on a Regular Basis"
+          ],
+          "type": "manual",
+          "status": "manual",
+          "procedure": "Attach the completed access_review.csv from this run with a decision and justification on every flagged row, the reviewer's name and the review date. Validate it with: python -m cee review-check <worksheet>.",
+          "evidence": [],
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "AC-2(3)",
+      "title": "Account Management | Disable Accounts",
+      "intent": "Accounts that have not been used within a defined period are disabled.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.308(a)(3)(ii)(C) Termination procedures"
+        ],
+        "cis": [
+          "CIS AWS 1.12 Ensure credentials unused for 45 days or greater are disabled (related: CIS uses 45 days, this catalog uses 90)"
+        ]
+      },
+      "tests": [
+        {
+          "id": "AC-2(3).entra-inactive-users",
+          "title": "Enabled Entra ID users have signed in within 90 days",
+          "cis": [],
+          "type": "automated",
+          "check": "entra_inactive_users",
+          "params": {
+            "max_days": 90
+          },
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "alice.nguyen@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 0 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-30T08:01:00Z",
+                "createdDateTime": "2024-02-12T09:30:00Z",
+                "userType": "Member",
+                "daysIdle": 0
+              },
+              "exception": ""
+            },
+            {
+              "resource": "adm-alice.nguyen@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 3 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-27T10:12:00Z",
+                "createdDateTime": "2024-02-12T09:30:00Z",
+                "userType": "Member",
+                "daysIdle": 3
+              },
+              "exception": ""
+            },
+            {
+              "resource": "bob.okafor@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 0 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-30T09:00:00Z",
+                "createdDateTime": "2024-02-12T09:30:00Z",
+                "userType": "Member",
+                "daysIdle": 0
+              },
+              "exception": ""
+            },
+            {
+              "resource": "adm-bob.okafor@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 46 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-10-15T16:45:31Z",
+                "createdDateTime": "2024-02-12T09:30:00Z",
+                "userType": "Member",
+                "daysIdle": 46
+              },
+              "exception": ""
+            },
+            {
+              "resource": "carol.diaz@contoso.example",
+              "ok": false,
+              "detail": "last sign-in 102 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-08-20T11:15:00Z",
+                "createdDateTime": "2024-02-12T09:30:00Z",
+                "userType": "Member",
+                "daysIdle": 102
+              },
+              "exception": ""
+            },
+            {
+              "resource": "auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com",
+              "ok": true,
+              "detail": "last sign-in 6 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-24T13:00:00Z",
+                "createdDateTime": "2026-09-01T12:00:00Z",
+                "userType": "Guest",
+                "daysIdle": 6
+              },
+              "exception": ""
+            },
+            {
+              "resource": "erin.walsh@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 27 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-03T08:00:00Z",
+                "createdDateTime": "2026-10-26T07:55:00Z",
+                "userType": "Member",
+                "daysIdle": 27
+              },
+              "exception": ""
+            },
+            {
+              "resource": "priya.raman@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 0 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-30T16:00:00Z",
+                "createdDateTime": "2024-02-12T09:30:00Z",
+                "userType": "Member",
+                "daysIdle": 0
+              },
+              "exception": ""
+            },
+            {
+              "resource": "marcus.lee@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 4 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-26T12:00:00Z",
+                "createdDateTime": "2024-02-12T09:30:00Z",
+                "userType": "Member",
+                "daysIdle": 4
+              },
+              "exception": ""
+            },
+            {
+              "resource": "adm-frank.liu@contoso.example",
+              "ok": true,
+              "detail": "last sign-in 2 days ago (limit 90)",
+              "source": "entra_users",
+              "observed": {
+                "lastActivity": "2026-11-28T15:30:00Z",
+                "createdDateTime": "2026-11-10T09:00:00Z",
+                "userType": "Member",
+                "daysIdle": 2
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "ddda25243f6a25d3e4f6168fd041645e6022a5f1012c17b3c1d7ec10baf26c08",
+          "records": 10,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "AC-2(3).aws-unused-credentials",
+          "title": "IAM passwords and access keys used within 90 days",
+          "cis": [
+            "CIS AWS 1.12 Ensure credentials unused for 45 days or greater are disabled (related: CIS uses 45 days, this catalog uses 90)"
+          ],
+          "type": "automated",
+          "check": "aws_unused_credentials",
+          "params": {
+            "max_days": 90
+          },
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "alice.ops (console password)",
+              "ok": true,
+              "detail": "password last used 1 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "password_last_used": "2026-11-29T08:00:00+00:00",
+                "daysIdle": 1
+              },
+              "exception": ""
+            },
+            {
+              "resource": "bob.dev (console password)",
+              "ok": true,
+              "detail": "password last used 3 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "password_last_used": "2026-11-27T10:00:00+00:00",
+                "daysIdle": 3
+              },
+              "exception": ""
+            },
+            {
+              "resource": "bob.dev (access key 1)",
+              "ok": true,
+              "detail": "key last used 0 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_1_last_used_date": "2026-11-30T18:00:00+00:00",
+                "daysIdle": 0
+              },
+              "exception": ""
+            },
+            {
+              "resource": "carla.temp (console password)",
+              "ok": false,
+              "detail": "password last used 92 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "password_last_used": "2026-08-30T16:20:31+00:00",
+                "daysIdle": 92
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-legacy-etl (access key 1)",
+              "ok": true,
+              "detail": "key last used 0 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_1_last_used_date": "2026-12-01T04:58:00+00:00",
+                "daysIdle": 0
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-reporting (access key 1)",
+              "ok": true,
+              "detail": "key last used 0 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_1_last_used_date": "2026-12-01T05:30:00+00:00",
+                "daysIdle": 0
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-reporting (access key 2)",
+              "ok": true,
+              "detail": "key last used 0 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_2_last_used_date": "2026-11-30T23:10:00+00:00",
+                "daysIdle": 0
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "99896918c0fe66a20fbb80285237cc9ce2f0ad0a4bfb089f733be0db44b791dc",
+          "records": 7,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "AC-6",
+      "title": "Least Privilege",
+      "intent": "Users and processes get only the access their tasks need.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.308(a)(4)(ii)(B) Access authorization",
+          "164.312(a)(1) Access control"
+        ],
+        "cis": [
+          "CIS AWS 1.15 Ensure IAM Users Receive Permissions Only Through Groups"
+        ]
+      },
+      "tests": [
+        {
+          "id": "AC-6.azure-owner-count",
+          "title": "At most 3 direct Owners per subscription",
+          "cis": [],
+          "type": "automated",
+          "check": "azure_subscription_owner_count",
+          "params": {
+            "max_owners": 3
+          },
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11",
+              "ok": false,
+              "detail": "4 Owner assignment(s) (limit 3)",
+              "source": "azure_role_assignments",
+              "observed": {
+                "owners": [
+                  "adm-alice.nguyen@contoso.example",
+                  "auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com",
+                  "bob.okafor@contoso.example",
+                  "grp-platform-admins"
+                ]
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "d9d00c300b6dbaa26aa8fdded630bb01cd6baf0a05088c138e21afc441c42597",
+          "records": 1,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "AC-6.aws-no-direct-admin",
+          "title": "AdministratorAccess never attached directly to an IAM user",
+          "cis": [
+            "CIS AWS 1.15 Ensure IAM Users Receive Permissions Only Through Groups"
+          ],
+          "type": "automated",
+          "check": "aws_no_direct_admin_policy",
+          "params": {},
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "svc-legacy-etl",
+              "ok": false,
+              "detail": "AdministratorAccess attached directly to user",
+              "source": "aws_admin_policy_entities",
+              "observed": {
+                "UserId": "AIDA4EXAMPLELEGACYETL"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "group/PlatformAdmins",
+              "ok": true,
+              "detail": "granted via group (1 member(s))",
+              "source": "aws_admin_policy_entities",
+              "observed": {
+                "Members": [
+                  "alice.ops"
+                ]
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "07d283c41c4a6f8db0220d0b3e799f9bd59294b33fd500f578d2828a00709de0",
+          "records": 2,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": [
+            {
+              "id": "EXC-001",
+              "status": "expired",
+              "reason": "expired 2026-11-30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AC-6(5)",
+      "title": "Least Privilege | Privileged Accounts",
+      "intent": "Privileged accounts are restricted to designated personnel and kept separate from daily-use accounts.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.308(a)(4)(ii)(B) Access authorization"
+        ],
+        "cis": [
+          "CIS AWS 1.4 Ensure no 'root' user account access key exists"
+        ]
+      },
+      "tests": [
+        {
+          "id": "AC-6(5).azure-dedicated-admin-accounts",
+          "title": "Subscription-level privileged roles held only by groups, service principals or adm- accounts",
+          "cis": [],
+          "type": "automated",
+          "check": "azure_privileged_roles_dedicated_accounts",
+          "params": {
+            "admin_prefix": "adm-"
+          },
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "Owner -> adm-alice.nguyen@contoso.example",
+              "ok": true,
+              "detail": "dedicated admin account",
+              "source": "azure_role_assignments",
+              "observed": {
+                "scope": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11",
+                "principalType": "User"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Owner -> grp-platform-admins",
+              "ok": true,
+              "detail": "assigned to Group",
+              "source": "azure_role_assignments",
+              "observed": {
+                "scope": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11",
+                "principalType": "Group"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Contributor -> adm-bob.okafor@contoso.example",
+              "ok": true,
+              "detail": "dedicated admin account",
+              "source": "azure_role_assignments",
+              "observed": {
+                "scope": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11",
+                "principalType": "User"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Owner -> bob.okafor@contoso.example",
+              "ok": false,
+              "detail": "daily-use account holds a privileged role (expected 'adm-' admin account)",
+              "source": "azure_role_assignments",
+              "observed": {
+                "scope": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11",
+                "principalType": "User"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Owner -> auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com",
+              "ok": false,
+              "detail": "guest account holds a privileged role",
+              "source": "azure_role_assignments",
+              "observed": {
+                "scope": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11",
+                "principalType": "User"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "5e40ad7fa7d100da30453d52f17b83c2daffe52bd97d9bbbf5faacef8f13d8fa",
+          "records": 5,
+          "failing": 2,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "AC-6(5).aws-root-no-access-keys",
+          "title": "AWS root user has no active access keys",
+          "cis": [
+            "CIS AWS 1.4 Ensure no 'root' user account access key exists"
+          ],
+          "type": "automated",
+          "check": "aws_root_no_access_keys",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "<root_account>",
+              "ok": true,
+              "detail": "root has no active access keys",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_1_active": "false",
+                "access_key_2_active": "false"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "3777c20348c8abdae46a98293ed945d5a9c203ee77df0ed870ad1257aac79528",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "IA-2(1)",
+      "title": "Identification and Authentication | Multi-factor Authentication to Privileged Accounts",
+      "intent": "Privileged accounts authenticate with more than one factor.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.312(d) Person or entity authentication"
+        ],
+        "cis": [
+          "CIS AWS 1.5 Ensure MFA is enabled for the 'root' user account",
+          "CIS Azure: Ensure that 'Multi-Factor Auth Status' is 'Enabled' for all Privileged Users"
+        ]
+      },
+      "tests": [
+        {
+          "id": "IA-2(1).entra-admins-mfa-registered",
+          "title": "Every Entra ID admin has an MFA method registered",
+          "cis": [
+            "CIS Azure: Ensure that 'Multi-Factor Auth Status' is 'Enabled' for all Privileged Users"
+          ],
+          "type": "automated",
+          "check": "entra_admins_mfa_registered",
+          "params": {},
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "adm-alice.nguyen@contoso.example",
+              "ok": true,
+              "detail": "MFA registered",
+              "source": "entra_mfa_registration",
+              "observed": {
+                "methodsRegistered": [
+                  "microsoftAuthenticatorPush",
+                  "fido2"
+                ]
+              },
+              "exception": ""
+            },
+            {
+              "resource": "adm-bob.okafor@contoso.example",
+              "ok": true,
+              "detail": "MFA registered",
+              "source": "entra_mfa_registration",
+              "observed": {
+                "methodsRegistered": [
+                  "microsoftAuthenticatorPush",
+                  "fido2"
+                ]
+              },
+              "exception": ""
+            },
+            {
+              "resource": "adm-frank.liu@contoso.example",
+              "ok": false,
+              "detail": "admin has no MFA method registered",
+              "source": "entra_mfa_registration",
+              "observed": {
+                "methodsRegistered": []
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "f4caf85df160f88369b0adac061284edfe9a72a609029a925b1442d708732904",
+          "records": 3,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "IA-2(1).entra-ca-mfa-admins",
+          "title": "Conditional Access enforces MFA for admin roles",
+          "cis": [],
+          "type": "automated",
+          "check": "entra_ca_requires_mfa_for_admins",
+          "params": {
+            "role_ids": [
+              "62e90394-69f5-4237-9190-012177145e10"
+            ]
+          },
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "CA001 Require MFA for admin roles",
+              "ok": false,
+              "detail": "state=enabledForReportingButNotEnforced, apps=['All'] (needs state=enabled and All apps)",
+              "source": "entra_conditional_access",
+              "observed": {
+                "state": "enabledForReportingButNotEnforced",
+                "id": "b1d7e0c2-3f4a-4b5c-9d6e-7f8091a2b3c4"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "6895eed7c6bf7699e9ffedc15c711a5312afb460567278d455b55881db8e6a26",
+          "records": 1,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "IA-2(1).aws-root-mfa",
+          "title": "AWS root user has MFA",
+          "cis": [
+            "CIS AWS 1.5 Ensure MFA is enabled for the 'root' user account"
+          ],
+          "type": "automated",
+          "check": "aws_root_mfa",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "<root_account>",
+              "ok": true,
+              "detail": "root MFA active",
+              "source": "aws_credential_report",
+              "observed": {
+                "mfa_active": "true"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "6cdfc639158e851642ef55b9b3b428b19968570ad8bdeaf28684dd0dbfc15eef",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "IA-5",
+      "title": "Authenticator Management",
+      "intent": "Passwords and keys meet strength rules and are changed on a defined schedule.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.308(a)(5)(ii)(D) Password management"
+        ],
+        "cis": [
+          "CIS AWS 1.13 Ensure there is only one active access key for any single IAM user",
+          "CIS AWS 1.14 Ensure access keys are rotated every 90 days or less",
+          "CIS AWS 1.8 Ensure IAM password policy requires minimum length of 14 or greater",
+          "CIS AWS 1.9 Ensure IAM password policy prevents password reuse"
+        ]
+      },
+      "tests": [
+        {
+          "id": "IA-5.aws-password-policy",
+          "title": "IAM password policy: length >= 14, reuse prevention >= 24",
+          "cis": [
+            "CIS AWS 1.8 Ensure IAM password policy requires minimum length of 14 or greater",
+            "CIS AWS 1.9 Ensure IAM password policy prevents password reuse"
+          ],
+          "type": "automated",
+          "check": "aws_password_policy_strength",
+          "params": {
+            "min_length": 14,
+            "reuse_prevention": 24
+          },
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "MinimumPasswordLength",
+              "ok": true,
+              "detail": "14 (required >= 14)",
+              "source": "aws_password_policy",
+              "observed": {
+                "MinimumPasswordLength": 14
+              },
+              "exception": ""
+            },
+            {
+              "resource": "PasswordReusePrevention",
+              "ok": true,
+              "detail": "24 (required >= 24)",
+              "source": "aws_password_policy",
+              "observed": {
+                "PasswordReusePrevention": 24
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "054caa8631063dee742f03ac6519a32ca726fe3a2d7d916e05d4a5d76056f7ff",
+          "records": 2,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "IA-5.aws-access-key-rotation",
+          "title": "Active access keys rotated within 90 days",
+          "cis": [
+            "CIS AWS 1.14 Ensure access keys are rotated every 90 days or less"
+          ],
+          "type": "automated",
+          "check": "aws_access_key_rotation",
+          "params": {
+            "max_days": 90
+          },
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "bob.dev (access key 1)",
+              "ok": false,
+              "detail": "rotated 102 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_1_last_rotated": "2026-08-20T10:11:00+00:00",
+                "ageDays": 102
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-legacy-etl (access key 1)",
+              "ok": true,
+              "detail": "rotated 52 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_1_last_rotated": "2026-10-10T06:00:00+00:00",
+                "ageDays": 52
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-reporting (access key 1)",
+              "ok": true,
+              "detail": "rotated 60 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_1_last_rotated": "2026-10-01T09:00:00+00:00",
+                "ageDays": 60
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-reporting (access key 2)",
+              "ok": true,
+              "detail": "rotated 10 days ago (limit 90)",
+              "source": "aws_credential_report",
+              "observed": {
+                "access_key_2_last_rotated": "2026-11-20T09:00:00+00:00",
+                "ageDays": 10
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "78443c8d27677ea0f38f10d0b8bb6b33917094028208c3caec22df38129480da",
+          "records": 4,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": [
+            {
+              "id": "EXC-002",
+              "status": "invalid",
+              "reason": "missing justification, approved_by"
+            }
+          ]
+        },
+        {
+          "id": "IA-5.aws-single-active-key",
+          "title": "No IAM user has two active access keys",
+          "cis": [
+            "CIS AWS 1.13 Ensure there is only one active access key for any single IAM user"
+          ],
+          "type": "automated",
+          "check": "aws_single_active_access_key",
+          "params": {},
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "bob.dev",
+              "ok": true,
+              "detail": "1 active access key(s)",
+              "source": "aws_credential_report",
+              "observed": {
+                "activeKeys": 1
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-legacy-etl",
+              "ok": true,
+              "detail": "1 active access key(s)",
+              "source": "aws_credential_report",
+              "observed": {
+                "activeKeys": 1
+              },
+              "exception": ""
+            },
+            {
+              "resource": "svc-reporting",
+              "ok": false,
+              "detail": "2 active access key(s)",
+              "source": "aws_credential_report",
+              "observed": {
+                "activeKeys": 2
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "c17549fb978f0276cb3c073d10ce4a381b9beb36b07899c60d6b7ce823c0d3c8",
+          "records": 3,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "AU-2",
+      "title": "Event Logging",
+      "intent": "The events the organization needs for investigations are logged.",
+      "status": "pass",
+      "crosswalk": {
+        "hipaa": [
+          "164.312(b) Audit controls"
+        ],
+        "cis": [
+          "CIS AWS 3.1 Ensure CloudTrail is enabled in all regions",
+          "CIS Azure: Ensure Diagnostic Setting captures appropriate categories",
+          "CIS Azure: Ensure that a 'Diagnostic Setting' exists for Subscription Activity Logs"
+        ]
+      },
+      "tests": [
+        {
+          "id": "AU-2.aws-cloudtrail-multiregion",
+          "title": "A multi-region CloudTrail trail is logging",
+          "cis": [
+            "CIS AWS 3.1 Ensure CloudTrail is enabled in all regions"
+          ],
+          "type": "automated",
+          "check": "aws_cloudtrail_multiregion_logging",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "org-trail",
+              "ok": true,
+              "detail": "multi-region, global events, logging",
+              "source": "aws_cloudtrail",
+              "observed": {
+                "IsMultiRegionTrail": true,
+                "IncludeGlobalServiceEvents": true,
+                "IsLogging": true
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "2107dbe134f566d9092f21497a880e2c84d519cf2bbafbe6caa78b41c9aedc47",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "AU-2.azure-activity-log-export",
+          "title": "Azure Activity Log exported with Administrative, Security, Policy and Alert categories",
+          "cis": [
+            "CIS Azure: Ensure that a 'Diagnostic Setting' exists for Subscription Activity Logs",
+            "CIS Azure: Ensure Diagnostic Setting captures appropriate categories"
+          ],
+          "type": "automated",
+          "check": "azure_activity_log_exported",
+          "params": {
+            "categories": [
+              "Administrative",
+              "Security",
+              "Policy",
+              "Alert"
+            ]
+          },
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "activitylog-to-law",
+              "ok": true,
+              "detail": "all required categories exported",
+              "source": "azure_activity_log_diagnostics",
+              "observed": {
+                "enabledCategories": [
+                  "Administrative",
+                  "Alert",
+                  "Policy",
+                  "ResourceHealth",
+                  "Security",
+                  "ServiceHealth"
+                ],
+                "destination": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-security-logs/providers/Microsoft.OperationalInsights/workspaces/law-security"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "434c2d68b1c232e686ffcd1a47beddca4601c7c00643e2d1170cb92d0beff835",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "AU-9",
+      "title": "Protection of Audit Information",
+      "intent": "Audit logs are protected from unauthorized change and deletion.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.312(b) Audit controls"
+        ],
+        "cis": [
+          "CIS AWS 3.2 Ensure CloudTrail log file validation is enabled",
+          "CIS AWS 3.5 Ensure CloudTrail logs are encrypted at rest using KMS CMKs"
+        ]
+      },
+      "tests": [
+        {
+          "id": "AU-9.aws-cloudtrail-log-validation",
+          "title": "CloudTrail log file validation is on",
+          "cis": [
+            "CIS AWS 3.2 Ensure CloudTrail log file validation is enabled"
+          ],
+          "type": "automated",
+          "check": "aws_cloudtrail_log_validation",
+          "params": {},
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "org-trail",
+              "ok": false,
+              "detail": "log file validation off",
+              "source": "aws_cloudtrail",
+              "observed": {
+                "LogFileValidationEnabled": false
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "0f780d1bc3d0e8fc4aef94282c469e561c282faf76a574fa354a0760aa6fd0a6",
+          "records": 1,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "AU-9.aws-cloudtrail-kms",
+          "title": "CloudTrail logs encrypted with a customer-managed KMS key",
+          "cis": [
+            "CIS AWS 3.5 Ensure CloudTrail logs are encrypted at rest using KMS CMKs"
+          ],
+          "type": "automated",
+          "check": "aws_cloudtrail_kms_encryption",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "org-trail",
+              "ok": true,
+              "detail": "SSE-KMS with customer key",
+              "source": "aws_cloudtrail",
+              "observed": {
+                "KmsKeyId": "arn:aws:kms:us-east-1:111122223333:key/0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "9bf34cbe5df7e86fc2ac612d5cb67ff2ddfaa4aca516e77f0572654c98e34432",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "AU-9.aws-trail-bucket-not-public",
+          "title": "CloudTrail bucket blocks public access",
+          "cis": [],
+          "type": "automated",
+          "check": "aws_cloudtrail_bucket_not_public",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "contoso-cloudtrail-111122223333",
+              "ok": true,
+              "detail": "Block Public Access fully on",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "PublicAccessBlockConfiguration": {
+                  "BlockPublicAcls": true,
+                  "IgnorePublicAcls": true,
+                  "BlockPublicPolicy": true,
+                  "RestrictPublicBuckets": true
+                }
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "19e696e0ff3856a4f0a6c2d567be2b49a4dcaef30cff295d54132de4879df209",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "CM-2",
+      "title": "Baseline Configuration",
+      "intent": "A current, approved baseline configuration exists and is kept under configuration control.",
+      "status": "manual",
+      "crosswalk": {
+        "hipaa": [],
+        "cis": [
+          "CIS AWS 3.3 Ensure AWS Config is enabled in all regions"
+        ]
+      },
+      "tests": [
+        {
+          "id": "CM-2.aws-config-recorder",
+          "title": "AWS Config records all supported resource types",
+          "cis": [
+            "CIS AWS 3.3 Ensure AWS Config is enabled in all regions"
+          ],
+          "type": "automated",
+          "check": "aws_config_recording_all_resources",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "default",
+              "ok": true,
+              "detail": "recording all resource types",
+              "source": "aws_config_recorders",
+              "observed": {
+                "recordingGroup": {
+                  "allSupported": true,
+                  "includeGlobalResourceTypes": true,
+                  "resourceTypes": [],
+                  "recordingStrategy": {
+                    "useOnly": "ALL_SUPPORTED_RESOURCE_TYPES"
+                  }
+                },
+                "Status": {
+                  "name": "default",
+                  "lastStartTime": "2023-01-09T10:05:00Z",
+                  "recording": true,
+                  "lastStatus": "SUCCESS",
+                  "lastStatusChangeTime": "2026-12-01T05:50:02Z"
+                }
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "89203fe8911813b7e1397caec06e4a4320ad68741972a1cce109e7008afb07f1",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "CM-2.baseline-approved",
+          "title": "Baseline configuration document reviewed and approved in the last 12 months",
+          "cis": [],
+          "type": "manual",
+          "status": "manual",
+          "procedure": "Attach the approved baseline document (for example the IaC repository tag and the change ticket that approved it) with the approver and approval date.",
+          "evidence": [],
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "CM-6",
+      "title": "Configuration Settings",
+      "intent": "Security configuration settings are defined, applied and monitored.",
+      "status": "pass",
+      "crosswalk": {
+        "hipaa": [],
+        "cis": [
+          "CIS AWS 2.1.4 Ensure that S3 Buckets are configured with 'Block public access (bucket settings)'",
+          "CIS Azure: Ensure that 'Secure transfer required' is set to 'Enabled'",
+          "CIS Azure: Ensure the 'Minimum TLS version' for storage accounts is set to 'Version 1.2'"
+        ]
+      },
+      "tests": [
+        {
+          "id": "CM-6.azure-policy-baseline",
+          "title": "No resources non-compliant with the security-baseline policy assignment",
+          "cis": [],
+          "type": "automated",
+          "check": "azure_policy_baseline_compliant",
+          "params": {
+            "assignment": "asb-security-baseline"
+          },
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "assignment asb-security-baseline",
+              "ok": true,
+              "detail": "0 non-compliant resources",
+              "source": "azure_policy_states",
+              "observed": {},
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "bcc5c71dbdcc2aaae3a6be715e5ca9e9285a3ea9ca90491be8b8a2806ea1f7a6",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "CM-6.azure-storage-secure-transfer",
+          "title": "Storage accounts require HTTPS and TLS 1.2",
+          "cis": [
+            "CIS Azure: Ensure that 'Secure transfer required' is set to 'Enabled'",
+            "CIS Azure: Ensure the 'Minimum TLS version' for storage accounts is set to 'Version 1.2'"
+          ],
+          "type": "automated",
+          "check": "azure_storage_secure_transfer",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "stclaimsphi01",
+              "ok": true,
+              "detail": "HTTPS only, TLS >= 1.2",
+              "source": "azure_storage_accounts",
+              "observed": {
+                "enableHttpsTrafficOnly": true,
+                "minimumTlsVersion": "TLS1_2"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "stclaimslogs01",
+              "ok": true,
+              "detail": "HTTPS only, TLS >= 1.2",
+              "source": "azure_storage_accounts",
+              "observed": {
+                "enableHttpsTrafficOnly": true,
+                "minimumTlsVersion": "TLS1_2"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "stsecaudit01",
+              "ok": true,
+              "detail": "HTTPS only, TLS >= 1.2",
+              "source": "azure_storage_accounts",
+              "observed": {
+                "enableHttpsTrafficOnly": true,
+                "minimumTlsVersion": "TLS1_2"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "42537bb279930da0ba1d674ee98ca6a96b34b82f589591e8e90baa5e683b11d7",
+          "records": 3,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "CM-6.aws-s3-block-public-access",
+          "title": "Every S3 bucket has Block Public Access on",
+          "cis": [
+            "CIS AWS 2.1.4 Ensure that S3 Buckets are configured with 'Block public access (bucket settings)'"
+          ],
+          "type": "automated",
+          "check": "aws_s3_block_public_access",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "contoso-cloudtrail-111122223333",
+              "ok": true,
+              "detail": "Block Public Access fully on",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "PublicAccessBlockConfiguration": {
+                  "BlockPublicAcls": true,
+                  "IgnorePublicAcls": true,
+                  "BlockPublicPolicy": true,
+                  "RestrictPublicBuckets": true
+                }
+              },
+              "exception": ""
+            },
+            {
+              "resource": "contoso-claims-phi-prod",
+              "ok": true,
+              "detail": "Block Public Access fully on",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "PublicAccessBlockConfiguration": {
+                  "BlockPublicAcls": true,
+                  "IgnorePublicAcls": true,
+                  "BlockPublicPolicy": true,
+                  "RestrictPublicBuckets": true
+                }
+              },
+              "exception": ""
+            },
+            {
+              "resource": "contoso-analytics-exports",
+              "ok": true,
+              "detail": "Block Public Access fully on",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "PublicAccessBlockConfiguration": {
+                  "BlockPublicAcls": true,
+                  "IgnorePublicAcls": true,
+                  "BlockPublicPolicy": true,
+                  "RestrictPublicBuckets": true
+                }
+              },
+              "exception": ""
+            },
+            {
+              "resource": "contoso-static-assets",
+              "ok": true,
+              "detail": "Block Public Access fully on",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "PublicAccessBlockConfiguration": {
+                  "BlockPublicAcls": true,
+                  "IgnorePublicAcls": true,
+                  "BlockPublicPolicy": true,
+                  "RestrictPublicBuckets": true
+                }
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "92eed7f2f30e92b5492225c6ed7badbaafca4af59e26f1774367c231ac801200",
+          "records": 4,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "SC-28",
+      "title": "Protection of Information at Rest",
+      "intent": "Stored information is protected, here by encryption with key control proportional to the data's classification.",
+      "status": "pass",
+      "crosswalk": {
+        "hipaa": [
+          "164.312(a)(2)(iv) Encryption and decryption (addressable)"
+        ],
+        "cis": [
+          "CIS Azure: Ensure Storage for Critical Data are Encrypted with Customer Managed Keys (CMK)"
+        ]
+      },
+      "tests": [
+        {
+          "id": "SC-28.aws-s3-encryption",
+          "title": "S3 default encryption on; PHI buckets use SSE-KMS",
+          "cis": [],
+          "type": "automated",
+          "check": "aws_s3_encryption_at_rest",
+          "params": {
+            "tag_key": "data-classification",
+            "kms_required_for": [
+              "phi"
+            ]
+          },
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "contoso-cloudtrail-111122223333",
+              "ok": true,
+              "detail": "aws:kms (classified 'confidential')",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "SSEAlgorithm": [
+                  "aws:kms"
+                ],
+                "data-classification": "confidential"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "contoso-claims-phi-prod",
+              "ok": true,
+              "detail": "aws:kms (classified 'phi')",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "SSEAlgorithm": [
+                  "aws:kms"
+                ],
+                "data-classification": "phi"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "contoso-analytics-exports",
+              "ok": true,
+              "detail": "AES256 (classified 'internal')",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "SSEAlgorithm": [
+                  "AES256"
+                ],
+                "data-classification": "internal"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "contoso-static-assets",
+              "ok": true,
+              "detail": "AES256 (classified 'public-approved')",
+              "source": "aws_s3_buckets",
+              "observed": {
+                "SSEAlgorithm": [
+                  "AES256"
+                ],
+                "data-classification": "public-approved"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "641b2f3a8b1c79dde86c0d979d1ad9e9773647fbec47a7f2693d3f79a94a7093",
+          "records": 4,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "SC-28.azure-storage-encryption",
+          "title": "Azure storage encryption on; PHI accounts use a customer-managed key",
+          "cis": [
+            "CIS Azure: Ensure Storage for Critical Data are Encrypted with Customer Managed Keys (CMK)"
+          ],
+          "type": "automated",
+          "check": "azure_storage_encryption_at_rest",
+          "params": {
+            "tag_key": "data-classification",
+            "cmk_required_for": [
+              "phi"
+            ]
+          },
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "stclaimsphi01",
+              "ok": true,
+              "detail": "keySource=Microsoft.Keyvault (classified 'phi')",
+              "source": "azure_storage_accounts",
+              "observed": {
+                "keySource": "Microsoft.Keyvault",
+                "data-classification": "phi"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "stclaimslogs01",
+              "ok": true,
+              "detail": "keySource=Microsoft.Storage (classified 'internal')",
+              "source": "azure_storage_accounts",
+              "observed": {
+                "keySource": "Microsoft.Storage",
+                "data-classification": "internal"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "stsecaudit01",
+              "ok": true,
+              "detail": "keySource=Microsoft.Storage (classified 'confidential')",
+              "source": "azure_storage_accounts",
+              "observed": {
+                "keySource": "Microsoft.Storage",
+                "data-classification": "confidential"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "2f891333a3c7d5ec91b55bfb016af7c0b93b17412efa1a4a18fb241b263c747e",
+          "records": 3,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    },
+    {
+      "id": "SI-4",
+      "title": "System Monitoring",
+      "intent": "The environment is monitored for attacks and indicators of compromise.",
+      "status": "fail",
+      "crosswalk": {
+        "hipaa": [
+          "164.308(a)(1)(ii)(D) Information system activity review"
+        ],
+        "cis": [
+          "CIS Azure: Ensure That Microsoft Defender for Key Vault Is Set To 'On'",
+          "CIS Azure: Ensure That Microsoft Defender for Servers Is Set to 'On'",
+          "CIS Azure: Ensure That Microsoft Defender for Storage Is Set To 'On'"
+        ]
+      },
+      "tests": [
+        {
+          "id": "SI-4.aws-guardduty",
+          "title": "GuardDuty detector enabled",
+          "cis": [],
+          "type": "automated",
+          "check": "aws_guardduty_enabled",
+          "params": {},
+          "status": "pass",
+          "evidence": [
+            {
+              "resource": "4cb7d0e1example9a8b7c6d5e4f3a2b1c",
+              "ok": true,
+              "detail": "Status=ENABLED",
+              "source": "aws_guardduty",
+              "observed": {
+                "Status": "ENABLED",
+                "FindingPublishingFrequency": "FIFTEEN_MINUTES"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "2579a112d143284ae0c3175ea73ea9a582f53019d8712a031b29366d7895df47",
+          "records": 1,
+          "failing": 0,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        },
+        {
+          "id": "SI-4.azure-defender-plans",
+          "title": "Defender for Cloud plans on Standard for servers, storage, Key Vault and ARM",
+          "cis": [
+            "CIS Azure: Ensure That Microsoft Defender for Servers Is Set to 'On'",
+            "CIS Azure: Ensure That Microsoft Defender for Storage Is Set To 'On'",
+            "CIS Azure: Ensure That Microsoft Defender for Key Vault Is Set To 'On'"
+          ],
+          "type": "automated",
+          "check": "azure_defender_plans_enabled",
+          "params": {
+            "plans": [
+              "VirtualMachines",
+              "StorageAccounts",
+              "KeyVaults",
+              "Arm"
+            ]
+          },
+          "status": "fail",
+          "evidence": [
+            {
+              "resource": "VirtualMachines",
+              "ok": true,
+              "detail": "pricingTier=Standard",
+              "source": "azure_defender_pricing",
+              "observed": {
+                "pricingTier": "Standard"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "StorageAccounts",
+              "ok": false,
+              "detail": "pricingTier=Free",
+              "source": "azure_defender_pricing",
+              "observed": {
+                "pricingTier": "Free"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "KeyVaults",
+              "ok": true,
+              "detail": "pricingTier=Standard",
+              "source": "azure_defender_pricing",
+              "observed": {
+                "pricingTier": "Standard"
+              },
+              "exception": ""
+            },
+            {
+              "resource": "Arm",
+              "ok": true,
+              "detail": "pricingTier=Standard",
+              "source": "azure_defender_pricing",
+              "observed": {
+                "pricingTier": "Standard"
+              },
+              "exception": ""
+            }
+          ],
+          "evidence_sha256": "9af090acc5d78a0c54c00aa35ce6bc84e3cc3b528366e26fe3ed1abed7475354",
+          "records": 4,
+          "failing": 1,
+          "exceptions_applied": [],
+          "exceptions_ignored": []
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EXC-001",
+      "control": "AC-6",
+      "test": "AC-6.aws-no-direct-admin",
+      "resource": "svc-legacy-etl",
+      "owner": "j.ramos@contoso.example (Data Platform lead)",
+      "justification": "Legacy ETL job needs broad Glue, S3 and Redshift rights until it moves to a scoped role (CHG-2291). Key is used only from the ETL host; GuardDuty and CloudTrail alerts cover it.",
+      "approved_by": "ciso@contoso.example",
+      "approved": "2026-08-01",
+      "expires": "2026-11-30",
+      "status": "expired",
+      "reason": "expired 2026-11-30"
+    },
+    {
+      "id": "EXC-002",
+      "control": "IA-5",
+      "test": "IA-5.aws-access-key-rotation",
+      "resource": "bob.dev (access key 1)",
+      "owner": "bob.okafor@contoso.example",
+      "justification": "",
+      "approved_by": "",
+      "approved": "2026-10-01",
+      "expires": "2027-01-31",
+      "status": "invalid",
+      "reason": "missing justification, approved_by"
+    }
+  ],
+  "run_id": "20261207T062042Z-ae0b38e5",
+  "generated_at": "2026-12-07T06:20:42Z",
+  "inputs_sha256": "ae0b38e51a759a841e111e80fcb6feb7ef0e9aab33bc736bbd1e98dfa18af63f",
+  "snapshots": [
+    {
+      "name": "entra_users",
+      "file": "entra_users.json",
+      "sha256": "376be3ab18c7ae1af1ab37e97793b20c115151b6b1430c8e2702a63b9cb9dd40",
+      "size": 6291
+    },
+    {
+      "name": "entra_mfa_registration",
+      "file": "entra_mfa_registration.json",
+      "sha256": "21e54c0f4e2e21efb64c1270519c9646070dec3a9972f2bf557723283501e5f2",
+      "size": 5375
+    },
+    {
+      "name": "entra_conditional_access",
+      "file": "entra_conditional_access.json",
+      "sha256": "8c080f1c20fc3797f3dfa9ed2b86676edfc8e2b82d4e7a725a21dc8db44ebe3f",
+      "size": 1565
+    },
+    {
+      "name": "azure_role_assignments",
+      "file": "azure_role_assignments.json",
+      "sha256": "8c2ba88e2119a932afab5ddcd1bb39f60914fc3d9979ff955f7a0d7f0a0418b8",
+      "size": 10535
+    },
+    {
+      "name": "azure_activity_log_diagnostics",
+      "file": "azure_activity_log_diagnostics.json",
+      "sha256": "c9e187d5df99ab3a472fc5b0e12794e98b74671b357e68005e5ff18964450694",
+      "size": 1197
+    },
+    {
+      "name": "azure_storage_accounts",
+      "file": "azure_storage_accounts.json",
+      "sha256": "9f9964d3f9fda5c288584e2b007dd442adcbf8f3370959ce9d0d368987656c08",
+      "size": 3207
+    },
+    {
+      "name": "azure_policy_states",
+      "file": "azure_policy_states.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3
+    },
+    {
+      "name": "azure_defender_pricing",
+      "file": "azure_defender_pricing.json",
+      "sha256": "e1169ca5e734cffea1ed96484b3d8e31b4efd8f687478eca4f45f3594bbd83c2",
+      "size": 2021
+    },
+    {
+      "name": "aws_credential_report",
+      "file": "aws_credential_report.csv",
+      "sha256": "c592d7563fb71f384caa60cb3dee395a9fd1fabe490a36822ba9206ddce8c8ef",
+      "size": 1836
+    },
+    {
+      "name": "aws_password_policy",
+      "file": "aws_password_policy.json",
+      "sha256": "fb4323b1504a02e8b171f5e715f23d3071baaee686612e212cf6ad11b0c114b7",
+      "size": 328
+    },
+    {
+      "name": "aws_admin_policy_entities",
+      "file": "aws_admin_policy_entities.json",
+      "sha256": "0dd37afb0aea35fa1fcf03199ae496e7dc9778d89654ffcf44ef01d78a1a7797",
+      "size": 519
+    },
+    {
+      "name": "aws_cloudtrail",
+      "file": "aws_cloudtrail.json",
+      "sha256": "8c2c7e3b90ca5bce8df84c959a9b9543e245886275b069dffd3d5abfbb6b6c81",
+      "size": 884
+    },
+    {
+      "name": "aws_s3_buckets",
+      "file": "aws_s3_buckets.json",
+      "sha256": "96a1faad7b3e41813fcdd05aa9e629759f160b48171bdb007742cbb8c25a33f1",
+      "size": 3403
+    },
+    {
+      "name": "aws_config_recorders",
+      "file": "aws_config_recorders.json",
+      "sha256": "e5f6cd0a3fc391e27535c6491090b796c87ea18f418f289b78e0d5235e087b97",
+      "size": 713
+    },
+    {
+      "name": "aws_guardduty",
+      "file": "aws_guardduty.json",
+      "sha256": "fcae74cbd0317a55deca174195afb8dfa2a3ae622a65200cec09392d447054d0",
+      "size": 462
+    }
+  ],
+  "catalog_sha256": "122a1e1aa851888f0cd360184cbf4a50182a2c368b3372a5fa09a2264061ab46",
+  "exceptions_sha256": "53a34b34e720252f7f4826294cb985b135bb78ec8c0f4193db85b9b0cd6eb981",
+  "run_log_head": "541f4094ce4faa70d2407be05e7dbab18773f55edfdf68e47b657973bd69fafb"
+}

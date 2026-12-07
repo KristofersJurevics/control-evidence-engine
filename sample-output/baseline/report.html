@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Control evidence: contoso-prod (synthetic)</title><style>
+body{font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0;background:#f6f8fa}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+.meta{color:#59636e;font-size:13px}.meta code{font-size:12px}
+.tiles{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}
+.tile{background:#fff;border:1px solid #d1d9e0;border-radius:6px;padding:10px 16px;min-width:120px}
+.tile b{display:block;font-size:24px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #d1d9e0;margin:6px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e9ee;vertical-align:top}
+th{background:#f0f3f6;font-weight:600}
+code{font:12px ui-monospace,Consolas,monospace;word-break:break-all}
+.s{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pass{background:#dafbe1;color:#116329}.fail{background:#ffebe9;color:#a40e26}
+.manual{background:#fff8c5;color:#7d4e00}.risk_accepted{background:#ddf4ff;color:#0a3069}
+details{background:#fff;border:1px solid #d1d9e0;border-radius:6px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-weight:600}
+.ok{color:#116329}.bad{color:#a40e26}
+@media print{body{background:#fff}details{break-inside:avoid}details>*{display:block}}
+</style></head><body><main>
+<h1>Control evidence report: contoso-prod (synthetic)</h1>
+<div class="meta">NIST SP 800-53 Rev 5, catalog 2026.12 &middot; snapshot as of 2026-11-02T06:00:00Z &middot; generated 2026-12-07T06:20:41Z<br>run <code>20261207T062041Z-50d35f0e</code> &middot; run log head <code>1c5d9a969870de6226d5bf1d9370f7eebe1044d125ef8d8da68ae116a5cb4214</code></div>
+<div class="tiles">
+<div class="tile"><b>8</b><span class="s pass">PASS</span></div>
+<div class="tile"><b>1</b><span class="s fail">FAIL</span></div>
+<div class="tile"><b>2</b><span class="s manual">MANUAL</span></div>
+<div class="tile"><b>1</b><span class="s risk_accepted">RISK ACCEPTED</span></div>
+</div><h2>Controls</h2><table><tr><th>Control</th><th>Title</th><th>Result</th><th>Tests</th><th>HIPAA Security Rule</th><th>CIS</th></tr>
+<tr><td><a href="#AC-2">AC-2</a></td><td>Account Management</td><td><span class="s manual">MANUAL</span></td><td>1/2 pass</td><td>164.308(a)(4)(ii)(C) Access establishment and modification</td><td>CIS Azure: Ensure Guest Users Are Reviewed on a Regular Basis</td></tr>
+<tr><td><a href="#AC-2(3)">AC-2(3)</a></td><td>Account Management | Disable Accounts</td><td><span class="s pass">PASS</span></td><td>2/2 pass</td><td>164.308(a)(3)(ii)(C) Termination procedures</td><td>CIS AWS 1.12 Ensure credentials unused for 45 days or greater are disabled (related: CIS uses 45 days, this catalog uses 90)</td></tr>
+<tr><td><a href="#AC-6">AC-6</a></td><td>Least Privilege</td><td><span class="s risk_accepted">RISK ACCEPTED</span></td><td>1/2 pass</td><td>164.308(a)(4)(ii)(B) Access authorization<br>164.312(a)(1) Access control</td><td>CIS AWS 1.15 Ensure IAM Users Receive Permissions Only Through Groups</td></tr>
+<tr><td><a href="#AC-6(5)">AC-6(5)</a></td><td>Least Privilege | Privileged Accounts</td><td><span class="s pass">PASS</span></td><td>2/2 pass</td><td>164.308(a)(4)(ii)(B) Access authorization</td><td>CIS AWS 1.4 Ensure no &#x27;root&#x27; user account access key exists</td></tr>
+<tr><td><a href="#IA-2(1)">IA-2(1)</a></td><td>Identification and Authentication | Multi-factor Authentication to Privileged Accounts</td><td><span class="s pass">PASS</span></td><td>3/3 pass</td><td>164.312(d) Person or entity authentication</td><td>CIS AWS 1.5 Ensure MFA is enabled for the &#x27;root&#x27; user account<br>CIS Azure: Ensure that &#x27;Multi-Factor Auth Status&#x27; is &#x27;Enabled&#x27; for all Privileged Users</td></tr>
+<tr><td><a href="#IA-5">IA-5</a></td><td>Authenticator Management</td><td><span class="s pass">PASS</span></td><td>3/3 pass</td><td>164.308(a)(5)(ii)(D) Password management</td><td>CIS AWS 1.13 Ensure there is only one active access key for any single IAM user<br>CIS AWS 1.14 Ensure access keys are rotated every 90 days or less<br>CIS AWS 1.8 Ensure IAM password policy requires minimum length of 14 or greater<br>CIS AWS 1.9 Ensure IAM password policy prevents password reuse</td></tr>
+<tr><td><a href="#AU-2">AU-2</a></td><td>Event Logging</td><td><span class="s pass">PASS</span></td><td>2/2 pass</td><td>164.312(b) Audit controls</td><td>CIS AWS 3.1 Ensure CloudTrail is enabled in all regions<br>CIS Azure: Ensure Diagnostic Setting captures appropriate categories<br>CIS Azure: Ensure that a &#x27;Diagnostic Setting&#x27; exists for Subscription Activity Logs</td></tr>
+<tr><td><a href="#AU-9">AU-9</a></td><td>Protection of Audit Information</td><td><span class="s pass">PASS</span></td><td>3/3 pass</td><td>164.312(b) Audit controls</td><td>CIS AWS 3.2 Ensure CloudTrail log file validation is enabled<br>CIS AWS 3.5 Ensure CloudTrail logs are encrypted at rest using KMS CMKs</td></tr>
+<tr><td><a href="#CM-2">CM-2</a></td><td>Baseline Configuration</td><td><span class="s manual">MANUAL</span></td><td>1/2 pass</td><td>&ndash;</td><td>CIS AWS 3.3 Ensure AWS Config is enabled in all regions</td></tr>
+<tr><td><a href="#CM-6">CM-6</a></td><td>Configuration Settings</td><td><span class="s fail">FAIL</span></td><td>2/3 pass</td><td>&ndash;</td><td>CIS AWS 2.1.4 Ensure that S3 Buckets are configured with &#x27;Block public access (bucket settings)&#x27;<br>CIS Azure: Ensure that &#x27;Secure transfer required&#x27; is set to &#x27;Enabled&#x27;<br>CIS Azure: Ensure the &#x27;Minimum TLS version&#x27; for storage accounts is set to &#x27;Version 1.2&#x27;</td></tr>
+<tr><td><a href="#SC-28">SC-28</a></td><td>Protection of Information at Rest</td><td><span class="s pass">PASS</span></td><td>2/2 pass</td><td>164.312(a)(2)(iv) Encryption and decryption (addressable)</td><td>CIS Azure: Ensure Storage for Critical Data are Encrypted with Customer Managed Keys (CMK)</td></tr>
+<tr><td><a href="#SI-4">SI-4</a></td><td>System Monitoring</td><td><span class="s pass">PASS</span></td><td>2/2 pass</td><td>164.308(a)(1)(ii)(D) Information system activity review</td><td>CIS Azure: Ensure That Microsoft Defender for Key Vault Is Set To &#x27;On&#x27;<br>CIS Azure: Ensure That Microsoft Defender for Servers Is Set to &#x27;On&#x27;<br>CIS Azure: Ensure That Microsoft Defender for Storage Is Set To &#x27;On&#x27;</td></tr>
+</table><h2>Evidence by control</h2>
+<details id="AC-2"><summary>AC-2 Account Management <span class="s manual">MANUAL</span></summary><p class="meta">Accounts and their privileges are created, changed and removed through a managed process.</p>
+<h3>AC-2.azure-orphaned-assignments <span class="s pass">PASS</span></h3><p>No Azure role assignments point at deleted principals</p>
+<p class="meta">check <code>azure_orphaned_role_assignments</code> &middot; evidence sha256 <code>6614a00fd9b9790c315dcbc6cf745c625521fbf3153f66536b497127e7ac97b2</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Owner @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -&gt; adm-alice.nguyen@contoso.example</code></td><td>principal resolves</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Owner @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -&gt; grp-platform-admins</code></td><td>principal resolves</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Contributor @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -&gt; adm-bob.okafor@contoso.example</code></td><td>principal resolves</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Reader @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11 -&gt; auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com</code></td><td>principal resolves</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Contributor @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod -&gt; sp-terraform-ci</code></td><td>principal resolves</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Key Vault Secrets User @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.KeyVault/vaults/kv-claims-prod -&gt; mi-claims-api</code></td><td>principal resolves</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Storage Blob Data Reader @ /subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.Storage/storageAccounts/stclaimsphi01 -&gt; bob.okafor@contoso.example</code></td><td>principal resolves</td><td>azure_role_assignments</td><td></td></tr>
+</table>
+<h3>AC-2.access-review-signoff <span class="s manual">MANUAL</span></h3><p>Periodic access review completed and signed off</p>
+<p><b>Manual procedure:</b> Attach the completed access_review.csv from this run with a decision and justification on every flagged row, the reviewer&#x27;s name and the review date. Validate it with: python -m cee review-check &lt;worksheet&gt;.</p>
+</details>
+<details id="AC-2(3)"><summary>AC-2(3) Account Management | Disable Accounts <span class="s pass">PASS</span></summary><p class="meta">Accounts that have not been used within a defined period are disabled.</p>
+<h3>AC-2(3).entra-inactive-users <span class="s pass">PASS</span></h3><p>Enabled Entra ID users have signed in within 90 days</p>
+<p class="meta">check <code>entra_inactive_users</code> &middot; evidence sha256 <code>664379b58091240da2ad2d66f57832654df44a3ac0cdcd6ce7dcb0a06ebbf89b</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>alice.nguyen@contoso.example</code></td><td>last sign-in 0 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>adm-alice.nguyen@contoso.example</code></td><td>last sign-in 3 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>bob.okafor@contoso.example</code></td><td>last sign-in 2 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>adm-bob.okafor@contoso.example</code></td><td>last sign-in 17 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>carol.diaz@contoso.example</code></td><td>last sign-in 73 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com</code></td><td>last sign-in 12 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>erin.walsh@contoso.example</code></td><td>created, never signed in 6 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>priya.raman@contoso.example</code></td><td>last sign-in 0 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>marcus.lee@contoso.example</code></td><td>last sign-in 4 days ago (limit 90)</td><td>entra_users</td><td></td></tr>
+</table>
+<h3>AC-2(3).aws-unused-credentials <span class="s pass">PASS</span></h3><p>IAM passwords and access keys used within 90 days</p>
+<p class="meta">check <code>aws_unused_credentials</code> &middot; evidence sha256 <code>0cfb251a77f069bee65f61a7196a7c5d8c7a61195013acea54d7fa2d59012df6</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>alice.ops (console password)</code></td><td>password last used 2 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>bob.dev (console password)</code></td><td>password last used 4 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>bob.dev (access key 1)</code></td><td>key last used 0 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>carla.temp (console password)</code></td><td>password last used 63 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>svc-legacy-etl (access key 1)</code></td><td>key last used 0 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>svc-reporting (access key 1)</code></td><td>key last used 0 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+</table>
+</details>
+<details id="AC-6"><summary>AC-6 Least Privilege <span class="s risk_accepted">RISK ACCEPTED</span></summary><p class="meta">Users and processes get only the access their tasks need.</p>
+<h3>AC-6.azure-owner-count <span class="s pass">PASS</span></h3><p>At most 3 direct Owners per subscription</p>
+<p class="meta">check <code>azure_subscription_owner_count</code> &middot; evidence sha256 <code>faf7e88e0dcd3ea822a05e94e73ca95314e61149d2960d9f8b92cdaccf121861</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11</code></td><td>2 Owner assignment(s) (limit 3)</td><td>azure_role_assignments</td><td></td></tr>
+</table>
+<h3>AC-6.aws-no-direct-admin <span class="s risk_accepted">RISK ACCEPTED</span></h3><p>AdministratorAccess never attached directly to an IAM user</p>
+<p class="meta">check <code>aws_no_direct_admin_policy</code> &middot; evidence sha256 <code>1339c33806ac862ac5feb3b6471accf4a25c78be178d4d8197ac70ddb5df73b2</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="bad">&#10007;</span></td><td><code>svc-legacy-etl</code></td><td>AdministratorAccess attached directly to user</td><td>aws_admin_policy_entities</td><td>EXC-001</td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>group/PlatformAdmins</code></td><td>granted via group (1 member(s))</td><td>aws_admin_policy_entities</td><td></td></tr>
+</table>
+</details>
+<details id="AC-6(5)"><summary>AC-6(5) Least Privilege | Privileged Accounts <span class="s pass">PASS</span></summary><p class="meta">Privileged accounts are restricted to designated personnel and kept separate from daily-use accounts.</p>
+<h3>AC-6(5).azure-dedicated-admin-accounts <span class="s pass">PASS</span></h3><p>Subscription-level privileged roles held only by groups, service principals or adm- accounts</p>
+<p class="meta">check <code>azure_privileged_roles_dedicated_accounts</code> &middot; evidence sha256 <code>f2d4860df5f78ce17471fb8f98eaa908af30ff2022578076f38f3967245f7cd1</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Owner -&gt; adm-alice.nguyen@contoso.example</code></td><td>dedicated admin account</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Owner -&gt; grp-platform-admins</code></td><td>assigned to Group</td><td>azure_role_assignments</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Contributor -&gt; adm-bob.okafor@contoso.example</code></td><td>dedicated admin account</td><td>azure_role_assignments</td><td></td></tr>
+</table>
+<h3>AC-6(5).aws-root-no-access-keys <span class="s pass">PASS</span></h3><p>AWS root user has no active access keys</p>
+<p class="meta">check <code>aws_root_no_access_keys</code> &middot; evidence sha256 <code>3777c20348c8abdae46a98293ed945d5a9c203ee77df0ed870ad1257aac79528</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>&lt;root_account&gt;</code></td><td>root has no active access keys</td><td>aws_credential_report</td><td></td></tr>
+</table>
+</details>
+<details id="IA-2(1)"><summary>IA-2(1) Identification and Authentication | Multi-factor Authentication to Privileged Accounts <span class="s pass">PASS</span></summary><p class="meta">Privileged accounts authenticate with more than one factor.</p>
+<h3>IA-2(1).entra-admins-mfa-registered <span class="s pass">PASS</span></h3><p>Every Entra ID admin has an MFA method registered</p>
+<p class="meta">check <code>entra_admins_mfa_registered</code> &middot; evidence sha256 <code>9d62304df66cd10d0b7b455ff32a9f0bdb0a9c7765d6219e0962d83b53cecf12</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>adm-alice.nguyen@contoso.example</code></td><td>MFA registered</td><td>entra_mfa_registration</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>adm-bob.okafor@contoso.example</code></td><td>MFA registered</td><td>entra_mfa_registration</td><td></td></tr>
+</table>
+<h3>IA-2(1).entra-ca-mfa-admins <span class="s pass">PASS</span></h3><p>Conditional Access enforces MFA for admin roles</p>
+<p class="meta">check <code>entra_ca_requires_mfa_for_admins</code> &middot; evidence sha256 <code>375585b3985a40448103eea27a2dd59a5320f02c962a43476bbe5863fd29b0fa</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>CA001 Require MFA for admin roles</code></td><td>enforced for all cloud apps</td><td>entra_conditional_access</td><td></td></tr>
+</table>
+<h3>IA-2(1).aws-root-mfa <span class="s pass">PASS</span></h3><p>AWS root user has MFA</p>
+<p class="meta">check <code>aws_root_mfa</code> &middot; evidence sha256 <code>6cdfc639158e851642ef55b9b3b428b19968570ad8bdeaf28684dd0dbfc15eef</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>&lt;root_account&gt;</code></td><td>root MFA active</td><td>aws_credential_report</td><td></td></tr>
+</table>
+</details>
+<details id="IA-5"><summary>IA-5 Authenticator Management <span class="s pass">PASS</span></summary><p class="meta">Passwords and keys meet strength rules and are changed on a defined schedule.</p>
+<h3>IA-5.aws-password-policy <span class="s pass">PASS</span></h3><p>IAM password policy: length &gt;= 14, reuse prevention &gt;= 24</p>
+<p class="meta">check <code>aws_password_policy_strength</code> &middot; evidence sha256 <code>054caa8631063dee742f03ac6519a32ca726fe3a2d7d916e05d4a5d76056f7ff</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>MinimumPasswordLength</code></td><td>14 (required &gt;= 14)</td><td>aws_password_policy</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>PasswordReusePrevention</code></td><td>24 (required &gt;= 24)</td><td>aws_password_policy</td><td></td></tr>
+</table>
+<h3>IA-5.aws-access-key-rotation <span class="s pass">PASS</span></h3><p>Active access keys rotated within 90 days</p>
+<p class="meta">check <code>aws_access_key_rotation</code> &middot; evidence sha256 <code>f452d7ce7141a9355a2683a6437df958517a1e12f5c76a7c3d4df876e33cc289</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>bob.dev (access key 1)</code></td><td>rotated 73 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>svc-legacy-etl (access key 1)</code></td><td>rotated 23 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>svc-reporting (access key 1)</code></td><td>rotated 31 days ago (limit 90)</td><td>aws_credential_report</td><td></td></tr>
+</table>
+<h3>IA-5.aws-single-active-key <span class="s pass">PASS</span></h3><p>No IAM user has two active access keys</p>
+<p class="meta">check <code>aws_single_active_access_key</code> &middot; evidence sha256 <code>0051028e0a9f802fc6bdecde8b255621d0f78bafb663fd60f962a4a31231561e</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>bob.dev</code></td><td>1 active access key(s)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>svc-legacy-etl</code></td><td>1 active access key(s)</td><td>aws_credential_report</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>svc-reporting</code></td><td>1 active access key(s)</td><td>aws_credential_report</td><td></td></tr>
+</table>
+</details>
+<details id="AU-2"><summary>AU-2 Event Logging <span class="s pass">PASS</span></summary><p class="meta">The events the organization needs for investigations are logged.</p>
+<h3>AU-2.aws-cloudtrail-multiregion <span class="s pass">PASS</span></h3><p>A multi-region CloudTrail trail is logging</p>
+<p class="meta">check <code>aws_cloudtrail_multiregion_logging</code> &middot; evidence sha256 <code>2107dbe134f566d9092f21497a880e2c84d519cf2bbafbe6caa78b41c9aedc47</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>org-trail</code></td><td>multi-region, global events, logging</td><td>aws_cloudtrail</td><td></td></tr>
+</table>
+<h3>AU-2.azure-activity-log-export <span class="s pass">PASS</span></h3><p>Azure Activity Log exported with Administrative, Security, Policy and Alert categories</p>
+<p class="meta">check <code>azure_activity_log_exported</code> &middot; evidence sha256 <code>434c2d68b1c232e686ffcd1a47beddca4601c7c00643e2d1170cb92d0beff835</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>activitylog-to-law</code></td><td>all required categories exported</td><td>azure_activity_log_diagnostics</td><td></td></tr>
+</table>
+</details>
+<details id="AU-9"><summary>AU-9 Protection of Audit Information <span class="s pass">PASS</span></summary><p class="meta">Audit logs are protected from unauthorized change and deletion.</p>
+<h3>AU-9.aws-cloudtrail-log-validation <span class="s pass">PASS</span></h3><p>CloudTrail log file validation is on</p>
+<p class="meta">check <code>aws_cloudtrail_log_validation</code> &middot; evidence sha256 <code>31824af30ad17c05a3b8d225fb2ee4bb9cf987b3492ea8576ed84add78814b24</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>org-trail</code></td><td>log file validation on</td><td>aws_cloudtrail</td><td></td></tr>
+</table>
+<h3>AU-9.aws-cloudtrail-kms <span class="s pass">PASS</span></h3><p>CloudTrail logs encrypted with a customer-managed KMS key</p>
+<p class="meta">check <code>aws_cloudtrail_kms_encryption</code> &middot; evidence sha256 <code>9bf34cbe5df7e86fc2ac612d5cb67ff2ddfaa4aca516e77f0572654c98e34432</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>org-trail</code></td><td>SSE-KMS with customer key</td><td>aws_cloudtrail</td><td></td></tr>
+</table>
+<h3>AU-9.aws-trail-bucket-not-public <span class="s pass">PASS</span></h3><p>CloudTrail bucket blocks public access</p>
+<p class="meta">check <code>aws_cloudtrail_bucket_not_public</code> &middot; evidence sha256 <code>19e696e0ff3856a4f0a6c2d567be2b49a4dcaef30cff295d54132de4879df209</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-cloudtrail-111122223333</code></td><td>Block Public Access fully on</td><td>aws_s3_buckets</td><td></td></tr>
+</table>
+</details>
+<details id="CM-2"><summary>CM-2 Baseline Configuration <span class="s manual">MANUAL</span></summary><p class="meta">A current, approved baseline configuration exists and is kept under configuration control.</p>
+<h3>CM-2.aws-config-recorder <span class="s pass">PASS</span></h3><p>AWS Config records all supported resource types</p>
+<p class="meta">check <code>aws_config_recording_all_resources</code> &middot; evidence sha256 <code>cb76106f5217230ad2da45be6c5663b4f6ac86ed6a2a94f372a40dfadf91bd20</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>default</code></td><td>recording all resource types</td><td>aws_config_recorders</td><td></td></tr>
+</table>
+<h3>CM-2.baseline-approved <span class="s manual">MANUAL</span></h3><p>Baseline configuration document reviewed and approved in the last 12 months</p>
+<p><b>Manual procedure:</b> Attach the approved baseline document (for example the IaC repository tag and the change ticket that approved it) with the approver and approval date.</p>
+</details>
+<details id="CM-6" open><summary>CM-6 Configuration Settings <span class="s fail">FAIL</span></summary><p class="meta">Security configuration settings are defined, applied and monitored.</p>
+<h3>CM-6.azure-policy-baseline <span class="s fail">FAIL</span></h3><p>No resources non-compliant with the security-baseline policy assignment</p>
+<p class="meta">check <code>azure_policy_baseline_compliant</code> &middot; evidence sha256 <code>efe308af3e021f1e3937825c79bb35f1c5b86584411b39db7f6b7940bb3c8eae</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="bad">&#10007;</span></td><td><code>/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.Compute/virtualMachines/vm-claims-batch01</code></td><td>non-compliant with diskEncryptionShouldBeAppliedOnVirtualMachines</td><td>azure_policy_states</td><td></td></tr>
+<tr><td><span class="bad">&#10007;</span></td><td><code>/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-sandbox/providers/Microsoft.KeyVault/vaults/kv-sandbox-dev</code></td><td>non-compliant with keyVaultsShouldHavePurgeProtectionEnabled</td><td>azure_policy_states</td><td></td></tr>
+</table>
+<h3>CM-6.azure-storage-secure-transfer <span class="s pass">PASS</span></h3><p>Storage accounts require HTTPS and TLS 1.2</p>
+<p class="meta">check <code>azure_storage_secure_transfer</code> &middot; evidence sha256 <code>42537bb279930da0ba1d674ee98ca6a96b34b82f589591e8e90baa5e683b11d7</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>stclaimsphi01</code></td><td>HTTPS only, TLS &gt;= 1.2</td><td>azure_storage_accounts</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>stclaimslogs01</code></td><td>HTTPS only, TLS &gt;= 1.2</td><td>azure_storage_accounts</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>stsecaudit01</code></td><td>HTTPS only, TLS &gt;= 1.2</td><td>azure_storage_accounts</td><td></td></tr>
+</table>
+<h3>CM-6.aws-s3-block-public-access <span class="s pass">PASS</span></h3><p>Every S3 bucket has Block Public Access on</p>
+<p class="meta">check <code>aws_s3_block_public_access</code> &middot; evidence sha256 <code>92eed7f2f30e92b5492225c6ed7badbaafca4af59e26f1774367c231ac801200</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-cloudtrail-111122223333</code></td><td>Block Public Access fully on</td><td>aws_s3_buckets</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-claims-phi-prod</code></td><td>Block Public Access fully on</td><td>aws_s3_buckets</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-analytics-exports</code></td><td>Block Public Access fully on</td><td>aws_s3_buckets</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-static-assets</code></td><td>Block Public Access fully on</td><td>aws_s3_buckets</td><td></td></tr>
+</table>
+</details>
+<details id="SC-28"><summary>SC-28 Protection of Information at Rest <span class="s pass">PASS</span></summary><p class="meta">Stored information is protected, here by encryption with key control proportional to the data&#x27;s classification.</p>
+<h3>SC-28.aws-s3-encryption <span class="s pass">PASS</span></h3><p>S3 default encryption on; PHI buckets use SSE-KMS</p>
+<p class="meta">check <code>aws_s3_encryption_at_rest</code> &middot; evidence sha256 <code>641b2f3a8b1c79dde86c0d979d1ad9e9773647fbec47a7f2693d3f79a94a7093</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-cloudtrail-111122223333</code></td><td>aws:kms (classified &#x27;confidential&#x27;)</td><td>aws_s3_buckets</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-claims-phi-prod</code></td><td>aws:kms (classified &#x27;phi&#x27;)</td><td>aws_s3_buckets</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-analytics-exports</code></td><td>AES256 (classified &#x27;internal&#x27;)</td><td>aws_s3_buckets</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>contoso-static-assets</code></td><td>AES256 (classified &#x27;public-approved&#x27;)</td><td>aws_s3_buckets</td><td></td></tr>
+</table>
+<h3>SC-28.azure-storage-encryption <span class="s pass">PASS</span></h3><p>Azure storage encryption on; PHI accounts use a customer-managed key</p>
+<p class="meta">check <code>azure_storage_encryption_at_rest</code> &middot; evidence sha256 <code>2f891333a3c7d5ec91b55bfb016af7c0b93b17412efa1a4a18fb241b263c747e</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>stclaimsphi01</code></td><td>keySource=Microsoft.Keyvault (classified &#x27;phi&#x27;)</td><td>azure_storage_accounts</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>stclaimslogs01</code></td><td>keySource=Microsoft.Storage (classified &#x27;internal&#x27;)</td><td>azure_storage_accounts</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>stsecaudit01</code></td><td>keySource=Microsoft.Storage (classified &#x27;confidential&#x27;)</td><td>azure_storage_accounts</td><td></td></tr>
+</table>
+</details>
+<details id="SI-4"><summary>SI-4 System Monitoring <span class="s pass">PASS</span></summary><p class="meta">The environment is monitored for attacks and indicators of compromise.</p>
+<h3>SI-4.aws-guardduty <span class="s pass">PASS</span></h3><p>GuardDuty detector enabled</p>
+<p class="meta">check <code>aws_guardduty_enabled</code> &middot; evidence sha256 <code>2579a112d143284ae0c3175ea73ea9a582f53019d8712a031b29366d7895df47</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>4cb7d0e1example9a8b7c6d5e4f3a2b1c</code></td><td>Status=ENABLED</td><td>aws_guardduty</td><td></td></tr>
+</table>
+<h3>SI-4.azure-defender-plans <span class="s pass">PASS</span></h3><p>Defender for Cloud plans on Standard for servers, storage, Key Vault and ARM</p>
+<p class="meta">check <code>azure_defender_plans_enabled</code> &middot; evidence sha256 <code>946b1dfec9ad9aa77d88fa379f5e7400784fec003043745f21de07c1c6097596</code></p>
+<table><tr><th></th><th>Resource</th><th>Detail</th><th>Source</th><th>Exception</th></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>VirtualMachines</code></td><td>pricingTier=Standard</td><td>azure_defender_pricing</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>StorageAccounts</code></td><td>pricingTier=Standard</td><td>azure_defender_pricing</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>KeyVaults</code></td><td>pricingTier=Standard</td><td>azure_defender_pricing</td><td></td></tr>
+<tr><td><span class="ok">&#10003;</span></td><td><code>Arm</code></td><td>pricingTier=Standard</td><td>azure_defender_pricing</td><td></td></tr>
+</table>
+</details>
+<h2>Input snapshots</h2><table><tr><th>Snapshot</th><th>File</th><th>Bytes</th><th>SHA-256</th></tr>
+<tr><td>entra_users</td><td>entra_users.json</td><td>5449</td><td><code>8e1cba6d1f8b1e43cf83c5b9c39993746fedc9ab79a23a32d1385f34d32579d4</code></td></tr>
+<tr><td>entra_mfa_registration</td><td>entra_mfa_registration.json</td><td>4897</td><td><code>127f15bd2b911f58d75f90bc11fd40749ff7cc38a8f6deff46612bb05a661975</code></td></tr>
+<tr><td>entra_conditional_access</td><td>entra_conditional_access.json</td><td>1489</td><td><code>67c0761bf4343faa3c37939483fa491fc80b2f2f9964072444d2b653ea612e0c</code></td></tr>
+<tr><td>azure_role_assignments</td><td>azure_role_assignments.json</td><td>7467</td><td><code>ac2055f36dd9ae2edff23a4f82a4fde739d71ba1bf86302751e7550731887b16</code></td></tr>
+<tr><td>azure_activity_log_diagnostics</td><td>azure_activity_log_diagnostics.json</td><td>1197</td><td><code>c9e187d5df99ab3a472fc5b0e12794e98b74671b357e68005e5ff18964450694</code></td></tr>
+<tr><td>azure_storage_accounts</td><td>azure_storage_accounts.json</td><td>3207</td><td><code>9f9964d3f9fda5c288584e2b007dd442adcbf8f3370959ce9d0d368987656c08</code></td></tr>
+<tr><td>azure_policy_states</td><td>azure_policy_states.json</td><td>1511</td><td><code>1d88345cf133bab81b9aff776b8fbb9009cc76d52931f30ba3f7f38124353a54</code></td></tr>
+<tr><td>azure_defender_pricing</td><td>azure_defender_pricing.json</td><td>2066</td><td><code>ed86cd628127f0b6e319366dc7f36fed6121203a92d46bf359c610af5ef73aa4</code></td></tr>
+<tr><td>aws_credential_report</td><td>aws_credential_report.csv</td><td>1784</td><td><code>a25ab8bda0a6468111f8d0a8930a233a154cd3048faab1c96baef586bb3c346c</code></td></tr>
+<tr><td>aws_password_policy</td><td>aws_password_policy.json</td><td>328</td><td><code>fb4323b1504a02e8b171f5e715f23d3071baaee686612e212cf6ad11b0c114b7</code></td></tr>
+<tr><td>aws_admin_policy_entities</td><td>aws_admin_policy_entities.json</td><td>519</td><td><code>0dd37afb0aea35fa1fcf03199ae496e7dc9778d89654ffcf44ef01d78a1a7797</code></td></tr>
+<tr><td>aws_cloudtrail</td><td>aws_cloudtrail.json</td><td>883</td><td><code>2120fde934b6fdba3a283c2a74c41a465506e394d5f0c0f11e0e88e9caaa1011</code></td></tr>
+<tr><td>aws_s3_buckets</td><td>aws_s3_buckets.json</td><td>3403</td><td><code>96a1faad7b3e41813fcdd05aa9e629759f160b48171bdb007742cbb8c25a33f1</code></td></tr>
+<tr><td>aws_config_recorders</td><td>aws_config_recorders.json</td><td>713</td><td><code>c689cbc5406a4bd6d5adc7f4db353250c6ce6feccd3da2a0675c0248aa708646</code></td></tr>
+<tr><td>aws_guardduty</td><td>aws_guardduty.json</td><td>462</td><td><code>fcae74cbd0317a55deca174195afb8dfa2a3ae622a65200cec09392d447054d0</code></td></tr>
+</table>
+<h2>Exceptions register</h2><table><tr><th>ID</th><th>Test</th><th>Resource</th><th>Owner</th><th>Justification</th><th>Expires</th><th>Status</th></tr>
+<tr><td>EXC-001</td><td>AC-6.aws-no-direct-admin</td><td><code>svc-legacy-etl</code></td><td>j.ramos@contoso.example (Data Platform lead)</td><td>Legacy ETL job needs broad Glue, S3 and Redshift rights until it moves to a scoped role (CHG-2291). Key is used only from the ETL host; GuardDuty and CloudTrail alerts cover it.</td><td>2026-11-30</td><td>active: valid until 2026-11-30</td></tr>
+<tr><td>EXC-002</td><td>IA-5.aws-access-key-rotation</td><td><code>bob.dev (access key 1)</code></td><td>bob.okafor@contoso.example</td><td></td><td>2027-01-31</td><td>invalid: missing justification, approved_by</td></tr>
+</table>
+<p class="meta">Crosswalk references are informational and are not an attestation of compliance with CIS or HIPAA. Verify integrity with <code>python -m cee verify &lt;pack&gt;</code>.</p>
+</main></body></html>
