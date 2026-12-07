@@ -1,0 +1,306 @@
+{
+  "catalog_version": "2026.12",
+  "framework": "NIST SP 800-53 Rev 5",
+  "crosswalk_sources": {
+    "cis_aws": "CIS Amazon Web Services Foundations Benchmark v3.0.0 (recommendation numbers shift between versions; check against the version you are assessed on)",
+    "cis_azure": "CIS Microsoft Azure Foundations Benchmark (cited by recommendation title because numbering changed between v2 and v3)",
+    "hipaa": "HIPAA Security Rule, 45 CFR Part 164 Subpart C"
+  },
+  "controls": [
+    {
+      "id": "AC-2",
+      "title": "Account Management",
+      "intent": "Accounts and their privileges are created, changed and removed through a managed process.",
+      "hipaa": ["164.308(a)(4)(ii)(C) Access establishment and modification"],
+      "tests": [
+        {
+          "id": "AC-2.azure-orphaned-assignments",
+          "title": "No Azure role assignments point at deleted principals",
+          "check": "azure_orphaned_role_assignments",
+          "params": {},
+          "cis": []
+        },
+        {
+          "id": "AC-2.access-review-signoff",
+          "title": "Periodic access review completed and signed off",
+          "manual": "Attach the completed access_review.csv from this run with a decision and justification on every flagged row, the reviewer's name and the review date. Validate it with: python -m cee review-check <worksheet>.",
+          "cis": ["CIS Azure: Ensure Guest Users Are Reviewed on a Regular Basis"]
+        }
+      ]
+    },
+    {
+      "id": "AC-2(3)",
+      "title": "Account Management | Disable Accounts",
+      "intent": "Accounts that have not been used within a defined period are disabled.",
+      "hipaa": ["164.308(a)(3)(ii)(C) Termination procedures"],
+      "tests": [
+        {
+          "id": "AC-2(3).entra-inactive-users",
+          "title": "Enabled Entra ID users have signed in within 90 days",
+          "check": "entra_inactive_users",
+          "params": {"max_days": 90},
+          "cis": []
+        },
+        {
+          "id": "AC-2(3).aws-unused-credentials",
+          "title": "IAM passwords and access keys used within 90 days",
+          "check": "aws_unused_credentials",
+          "params": {"max_days": 90},
+          "cis": ["CIS AWS 1.12 Ensure credentials unused for 45 days or greater are disabled (related: CIS uses 45 days, this catalog uses 90)"]
+        }
+      ]
+    },
+    {
+      "id": "AC-6",
+      "title": "Least Privilege",
+      "intent": "Users and processes get only the access their tasks need.",
+      "hipaa": ["164.308(a)(4)(ii)(B) Access authorization", "164.312(a)(1) Access control"],
+      "tests": [
+        {
+          "id": "AC-6.azure-owner-count",
+          "title": "At most 3 direct Owners per subscription",
+          "check": "azure_subscription_owner_count",
+          "params": {"max_owners": 3},
+          "cis": []
+        },
+        {
+          "id": "AC-6.aws-no-direct-admin",
+          "title": "AdministratorAccess never attached directly to an IAM user",
+          "check": "aws_no_direct_admin_policy",
+          "params": {},
+          "cis": ["CIS AWS 1.15 Ensure IAM Users Receive Permissions Only Through Groups"]
+        }
+      ]
+    },
+    {
+      "id": "AC-6(5)",
+      "title": "Least Privilege | Privileged Accounts",
+      "intent": "Privileged accounts are restricted to designated personnel and kept separate from daily-use accounts.",
+      "hipaa": ["164.308(a)(4)(ii)(B) Access authorization"],
+      "tests": [
+        {
+          "id": "AC-6(5).azure-dedicated-admin-accounts",
+          "title": "Subscription-level privileged roles held only by groups, service principals or adm- accounts",
+          "check": "azure_privileged_roles_dedicated_accounts",
+          "params": {"admin_prefix": "adm-"},
+          "cis": []
+        },
+        {
+          "id": "AC-6(5).aws-root-no-access-keys",
+          "title": "AWS root user has no active access keys",
+          "check": "aws_root_no_access_keys",
+          "params": {},
+          "cis": ["CIS AWS 1.4 Ensure no 'root' user account access key exists"]
+        }
+      ]
+    },
+    {
+      "id": "IA-2(1)",
+      "title": "Identification and Authentication | Multi-factor Authentication to Privileged Accounts",
+      "intent": "Privileged accounts authenticate with more than one factor.",
+      "hipaa": ["164.312(d) Person or entity authentication"],
+      "tests": [
+        {
+          "id": "IA-2(1).entra-admins-mfa-registered",
+          "title": "Every Entra ID admin has an MFA method registered",
+          "check": "entra_admins_mfa_registered",
+          "params": {},
+          "cis": ["CIS Azure: Ensure that 'Multi-Factor Auth Status' is 'Enabled' for all Privileged Users"]
+        },
+        {
+          "id": "IA-2(1).entra-ca-mfa-admins",
+          "title": "Conditional Access enforces MFA for admin roles",
+          "check": "entra_ca_requires_mfa_for_admins",
+          "params": {"role_ids": ["62e90394-69f5-4237-9190-012177145e10"]},
+          "cis": []
+        },
+        {
+          "id": "IA-2(1).aws-root-mfa",
+          "title": "AWS root user has MFA",
+          "check": "aws_root_mfa",
+          "params": {},
+          "cis": ["CIS AWS 1.5 Ensure MFA is enabled for the 'root' user account"]
+        }
+      ]
+    },
+    {
+      "id": "IA-5",
+      "title": "Authenticator Management",
+      "intent": "Passwords and keys meet strength rules and are changed on a defined schedule.",
+      "hipaa": ["164.308(a)(5)(ii)(D) Password management"],
+      "tests": [
+        {
+          "id": "IA-5.aws-password-policy",
+          "title": "IAM password policy: length >= 14, reuse prevention >= 24",
+          "check": "aws_password_policy_strength",
+          "params": {"min_length": 14, "reuse_prevention": 24},
+          "cis": ["CIS AWS 1.8 Ensure IAM password policy requires minimum length of 14 or greater",
+                  "CIS AWS 1.9 Ensure IAM password policy prevents password reuse"]
+        },
+        {
+          "id": "IA-5.aws-access-key-rotation",
+          "title": "Active access keys rotated within 90 days",
+          "check": "aws_access_key_rotation",
+          "params": {"max_days": 90},
+          "cis": ["CIS AWS 1.14 Ensure access keys are rotated every 90 days or less"]
+        },
+        {
+          "id": "IA-5.aws-single-active-key",
+          "title": "No IAM user has two active access keys",
+          "check": "aws_single_active_access_key",
+          "params": {},
+          "cis": ["CIS AWS 1.13 Ensure there is only one active access key for any single IAM user"]
+        }
+      ]
+    },
+    {
+      "id": "AU-2",
+      "title": "Event Logging",
+      "intent": "The events the organization needs for investigations are logged.",
+      "hipaa": ["164.312(b) Audit controls"],
+      "tests": [
+        {
+          "id": "AU-2.aws-cloudtrail-multiregion",
+          "title": "A multi-region CloudTrail trail is logging",
+          "check": "aws_cloudtrail_multiregion_logging",
+          "params": {},
+          "cis": ["CIS AWS 3.1 Ensure CloudTrail is enabled in all regions"]
+        },
+        {
+          "id": "AU-2.azure-activity-log-export",
+          "title": "Azure Activity Log exported with Administrative, Security, Policy and Alert categories",
+          "check": "azure_activity_log_exported",
+          "params": {"categories": ["Administrative", "Security", "Policy", "Alert"]},
+          "cis": ["CIS Azure: Ensure that a 'Diagnostic Setting' exists for Subscription Activity Logs",
+                  "CIS Azure: Ensure Diagnostic Setting captures appropriate categories"]
+        }
+      ]
+    },
+    {
+      "id": "AU-9",
+      "title": "Protection of Audit Information",
+      "intent": "Audit logs are protected from unauthorized change and deletion.",
+      "hipaa": ["164.312(b) Audit controls"],
+      "tests": [
+        {
+          "id": "AU-9.aws-cloudtrail-log-validation",
+          "title": "CloudTrail log file validation is on",
+          "check": "aws_cloudtrail_log_validation",
+          "params": {},
+          "cis": ["CIS AWS 3.2 Ensure CloudTrail log file validation is enabled"]
+        },
+        {
+          "id": "AU-9.aws-cloudtrail-kms",
+          "title": "CloudTrail logs encrypted with a customer-managed KMS key",
+          "check": "aws_cloudtrail_kms_encryption",
+          "params": {},
+          "cis": ["CIS AWS 3.5 Ensure CloudTrail logs are encrypted at rest using KMS CMKs"]
+        },
+        {
+          "id": "AU-9.aws-trail-bucket-not-public",
+          "title": "CloudTrail bucket blocks public access",
+          "check": "aws_cloudtrail_bucket_not_public",
+          "params": {},
+          "cis": []
+        }
+      ]
+    },
+    {
+      "id": "CM-2",
+      "title": "Baseline Configuration",
+      "intent": "A current, approved baseline configuration exists and is kept under configuration control.",
+      "hipaa": [],
+      "tests": [
+        {
+          "id": "CM-2.aws-config-recorder",
+          "title": "AWS Config records all supported resource types",
+          "check": "aws_config_recording_all_resources",
+          "params": {},
+          "cis": ["CIS AWS 3.3 Ensure AWS Config is enabled in all regions"]
+        },
+        {
+          "id": "CM-2.baseline-approved",
+          "title": "Baseline configuration document reviewed and approved in the last 12 months",
+          "manual": "Attach the approved baseline document (for example the IaC repository tag and the change ticket that approved it) with the approver and approval date.",
+          "cis": []
+        }
+      ]
+    },
+    {
+      "id": "CM-6",
+      "title": "Configuration Settings",
+      "intent": "Security configuration settings are defined, applied and monitored.",
+      "hipaa": [],
+      "tests": [
+        {
+          "id": "CM-6.azure-policy-baseline",
+          "title": "No resources non-compliant with the security-baseline policy assignment",
+          "check": "azure_policy_baseline_compliant",
+          "params": {"assignment": "asb-security-baseline"},
+          "cis": []
+        },
+        {
+          "id": "CM-6.azure-storage-secure-transfer",
+          "title": "Storage accounts require HTTPS and TLS 1.2",
+          "check": "azure_storage_secure_transfer",
+          "params": {},
+          "cis": ["CIS Azure: Ensure that 'Secure transfer required' is set to 'Enabled'",
+                  "CIS Azure: Ensure the 'Minimum TLS version' for storage accounts is set to 'Version 1.2'"]
+        },
+        {
+          "id": "CM-6.aws-s3-block-public-access",
+          "title": "Every S3 bucket has Block Public Access on",
+          "check": "aws_s3_block_public_access",
+          "params": {},
+          "cis": ["CIS AWS 2.1.4 Ensure that S3 Buckets are configured with 'Block public access (bucket settings)'"]
+        }
+      ]
+    },
+    {
+      "id": "SC-28",
+      "title": "Protection of Information at Rest",
+      "intent": "Stored information is protected, here by encryption with key control proportional to the data's classification.",
+      "hipaa": ["164.312(a)(2)(iv) Encryption and decryption (addressable)"],
+      "tests": [
+        {
+          "id": "SC-28.aws-s3-encryption",
+          "title": "S3 default encryption on; PHI buckets use SSE-KMS",
+          "check": "aws_s3_encryption_at_rest",
+          "params": {"tag_key": "data-classification", "kms_required_for": ["phi"]},
+          "cis": []
+        },
+        {
+          "id": "SC-28.azure-storage-encryption",
+          "title": "Azure storage encryption on; PHI accounts use a customer-managed key",
+          "check": "azure_storage_encryption_at_rest",
+          "params": {"tag_key": "data-classification", "cmk_required_for": ["phi"]},
+          "cis": ["CIS Azure: Ensure Storage for Critical Data are Encrypted with Customer Managed Keys (CMK)"]
+        }
+      ]
+    },
+    {
+      "id": "SI-4",
+      "title": "System Monitoring",
+      "intent": "The environment is monitored for attacks and indicators of compromise.",
+      "hipaa": ["164.308(a)(1)(ii)(D) Information system activity review"],
+      "tests": [
+        {
+          "id": "SI-4.aws-guardduty",
+          "title": "GuardDuty detector enabled",
+          "check": "aws_guardduty_enabled",
+          "params": {},
+          "cis": []
+        },
+        {
+          "id": "SI-4.azure-defender-plans",
+          "title": "Defender for Cloud plans on Standard for servers, storage, Key Vault and ARM",
+          "check": "azure_defender_plans_enabled",
+          "params": {"plans": ["VirtualMachines", "StorageAccounts", "KeyVaults", "Arm"]},
+          "cis": ["CIS Azure: Ensure That Microsoft Defender for Servers Is Set to 'On'",
+                  "CIS Azure: Ensure That Microsoft Defender for Storage Is Set To 'On'",
+                  "CIS Azure: Ensure That Microsoft Defender for Key Vault Is Set To 'On'"]
+        }
+      ]
+    }
+  ]
+}
