@@ -1,0 +1,6 @@
+{
+  "environment": "contoso-prod (synthetic)",
+  "collected_at": "2026-12-01T06:00:00Z",
+  "collector": "manual export, see docs/coverage.md for the command per file",
+  "note": "Synthetic data modelled on real API response shapes. No real tenant."
+}

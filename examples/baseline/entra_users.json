@@ -1,0 +1,155 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,userPrincipalName,displayName,userType,accountEnabled,createdDateTime,signInActivity)",
+  "value": [
+    {
+      "id": "7c3e0001-1a2b-4c5d-8e9f-0a1b2c3d0001",
+      "userPrincipalName": "alice.nguyen@contoso.example",
+      "displayName": "Alice Nguyen",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-10-31T08:12:44Z",
+        "lastNonInteractiveSignInDateTime": "2026-11-01T22:03:10Z",
+        "lastSuccessfulSignInDateTime": "2026-10-31T08:12:44Z"
+      },
+      "manager": {
+        "userPrincipalName": "priya.raman@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0002-1a2b-4c5d-8e9f-0a1b2c3d0002",
+      "userPrincipalName": "adm-alice.nguyen@contoso.example",
+      "displayName": "Alice Nguyen (admin)",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-10-29T14:20:05Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-10-29T14:20:05Z"
+      },
+      "manager": {
+        "userPrincipalName": "priya.raman@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0003-1a2b-4c5d-8e9f-0a1b2c3d0003",
+      "userPrincipalName": "bob.okafor@contoso.example",
+      "displayName": "Bob Okafor",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-10-30T09:01:00Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-10-30T09:01:00Z"
+      },
+      "manager": {
+        "userPrincipalName": "priya.raman@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0004-1a2b-4c5d-8e9f-0a1b2c3d0004",
+      "userPrincipalName": "adm-bob.okafor@contoso.example",
+      "displayName": "Bob Okafor (admin)",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-10-15T16:45:31Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-10-15T16:45:31Z"
+      },
+      "manager": {
+        "userPrincipalName": "priya.raman@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0005-1a2b-4c5d-8e9f-0a1b2c3d0005",
+      "userPrincipalName": "carol.diaz@contoso.example",
+      "displayName": "Carol Diaz",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-08-20T11:15:00Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-08-20T11:15:00Z"
+      },
+      "manager": {
+        "userPrincipalName": "marcus.lee@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0006-1a2b-4c5d-8e9f-0a1b2c3d0006",
+      "userPrincipalName": "dan.kim@contoso.example",
+      "displayName": "Dan Kim",
+      "userType": "Member",
+      "accountEnabled": false,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-03-01T10:00:00Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-03-01T10:00:00Z"
+      },
+      "manager": {
+        "userPrincipalName": "marcus.lee@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0007-1a2b-4c5d-8e9f-0a1b2c3d0007",
+      "userPrincipalName": "auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com",
+      "displayName": "External Auditor (Fabrikam)",
+      "userType": "Guest",
+      "accountEnabled": true,
+      "createdDateTime": "2026-09-01T12:00:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-10-20T13:37:00Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-10-20T13:37:00Z"
+      },
+      "manager": {
+        "userPrincipalName": "priya.raman@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0008-1a2b-4c5d-8e9f-0a1b2c3d0008",
+      "userPrincipalName": "erin.walsh@contoso.example",
+      "displayName": "Erin Walsh",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2026-10-26T07:55:00Z",
+      "signInActivity": null,
+      "manager": {
+        "userPrincipalName": "marcus.lee@contoso.example"
+      }
+    },
+    {
+      "id": "7c3e0009-1a2b-4c5d-8e9f-0a1b2c3d0009",
+      "userPrincipalName": "priya.raman@contoso.example",
+      "displayName": "Priya Raman",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-11-01T17:40:12Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-11-01T17:40:12Z"
+      }
+    },
+    {
+      "id": "7c3e000a-1a2b-4c5d-8e9f-0a1b2c3d000a",
+      "userPrincipalName": "marcus.lee@contoso.example",
+      "displayName": "Marcus Lee",
+      "userType": "Member",
+      "accountEnabled": true,
+      "createdDateTime": "2024-02-12T09:30:00Z",
+      "signInActivity": {
+        "lastSignInDateTime": "2026-10-28T12:02:59Z",
+        "lastNonInteractiveSignInDateTime": null,
+        "lastSuccessfulSignInDateTime": "2026-10-28T12:02:59Z"
+      }
+    }
+  ]
+}

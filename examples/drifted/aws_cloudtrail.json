@@ -1,0 +1,24 @@
+{
+  "trailList": [
+    {
+      "Name": "org-trail",
+      "S3BucketName": "contoso-cloudtrail-111122223333",
+      "IncludeGlobalServiceEvents": true,
+      "IsMultiRegionTrail": true,
+      "HomeRegion": "us-east-1",
+      "TrailARN": "arn:aws:cloudtrail:us-east-1:111122223333:trail/org-trail",
+      "LogFileValidationEnabled": false,
+      "CloudWatchLogsLogGroupArn": "arn:aws:logs:us-east-1:111122223333:log-group:cloudtrail/org-trail:*",
+      "KmsKeyId": "arn:aws:kms:us-east-1:111122223333:key/0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0",
+      "HasCustomEventSelectors": false,
+      "HasInsightSelectors": false,
+      "IsOrganizationTrail": false,
+      "Status": {
+        "IsLogging": true,
+        "LatestDeliveryTime": "2026-12-01T05:56:02Z",
+        "StartLoggingTime": "2023-01-09T10:00:00Z",
+        "LatestDigestDeliveryTime": "2026-11-21T14:31:40Z"
+      }
+    }
+  ]
+}

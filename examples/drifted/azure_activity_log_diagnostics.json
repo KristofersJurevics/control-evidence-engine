@@ -1,0 +1,46 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/microsoft.insights/diagnosticSettings/activitylog-to-law",
+      "name": "activitylog-to-law",
+      "type": "Microsoft.Insights/diagnosticSettings",
+      "workspaceId": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-security-logs/providers/Microsoft.OperationalInsights/workspaces/law-security",
+      "storageAccountId": null,
+      "eventHubAuthorizationRuleId": null,
+      "logs": [
+        {
+          "category": "Administrative",
+          "enabled": true
+        },
+        {
+          "category": "Security",
+          "enabled": true
+        },
+        {
+          "category": "ServiceHealth",
+          "enabled": true
+        },
+        {
+          "category": "Alert",
+          "enabled": true
+        },
+        {
+          "category": "Recommendation",
+          "enabled": false
+        },
+        {
+          "category": "Policy",
+          "enabled": true
+        },
+        {
+          "category": "Autoscale",
+          "enabled": false
+        },
+        {
+          "category": "ResourceHealth",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

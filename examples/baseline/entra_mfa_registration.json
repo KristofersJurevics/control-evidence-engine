@@ -1,0 +1,155 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#reports/authenticationMethods/userRegistrationDetails",
+  "value": [
+    {
+      "id": "7c3e0001-1a2b-4c5d-8e9f-0a1b2c3d0001",
+      "userPrincipalName": "alice.nguyen@contoso.example",
+      "userDisplayName": "Alice Nguyen",
+      "userType": "member",
+      "isAdmin": false,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0002-1a2b-4c5d-8e9f-0a1b2c3d0002",
+      "userPrincipalName": "adm-alice.nguyen@contoso.example",
+      "userDisplayName": "Alice Nguyen (admin)",
+      "userType": "member",
+      "isAdmin": true,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": true,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush",
+        "fido2"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0003-1a2b-4c5d-8e9f-0a1b2c3d0003",
+      "userPrincipalName": "bob.okafor@contoso.example",
+      "userDisplayName": "Bob Okafor",
+      "userType": "member",
+      "isAdmin": false,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0004-1a2b-4c5d-8e9f-0a1b2c3d0004",
+      "userPrincipalName": "adm-bob.okafor@contoso.example",
+      "userDisplayName": "Bob Okafor (admin)",
+      "userType": "member",
+      "isAdmin": true,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": true,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush",
+        "fido2"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0005-1a2b-4c5d-8e9f-0a1b2c3d0005",
+      "userPrincipalName": "carol.diaz@contoso.example",
+      "userDisplayName": "Carol Diaz",
+      "userType": "member",
+      "isAdmin": false,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0006-1a2b-4c5d-8e9f-0a1b2c3d0006",
+      "userPrincipalName": "dan.kim@contoso.example",
+      "userDisplayName": "Dan Kim",
+      "userType": "member",
+      "isAdmin": false,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0007-1a2b-4c5d-8e9f-0a1b2c3d0007",
+      "userPrincipalName": "auditor_fabrikam.example#EXT#@contosoexample.onmicrosoft.com",
+      "userDisplayName": "External Auditor (Fabrikam)",
+      "userType": "guest",
+      "isAdmin": false,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0008-1a2b-4c5d-8e9f-0a1b2c3d0008",
+      "userPrincipalName": "erin.walsh@contoso.example",
+      "userDisplayName": "Erin Walsh",
+      "userType": "member",
+      "isAdmin": false,
+      "isSsprRegistered": false,
+      "isMfaRegistered": false,
+      "isMfaCapable": false,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e0009-1a2b-4c5d-8e9f-0a1b2c3d0009",
+      "userPrincipalName": "priya.raman@contoso.example",
+      "userDisplayName": "Priya Raman",
+      "userType": "member",
+      "isAdmin": false,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    },
+    {
+      "id": "7c3e000a-1a2b-4c5d-8e9f-0a1b2c3d000a",
+      "userPrincipalName": "marcus.lee@contoso.example",
+      "userDisplayName": "Marcus Lee",
+      "userType": "member",
+      "isAdmin": false,
+      "isSsprRegistered": true,
+      "isMfaRegistered": true,
+      "isMfaCapable": true,
+      "isPasswordlessCapable": false,
+      "methodsRegistered": [
+        "microsoftAuthenticatorPush"
+      ],
+      "lastUpdatedDateTime": "2026-11-02T05:40:00Z"
+    }
+  ]
+}

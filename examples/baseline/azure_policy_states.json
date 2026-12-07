@@ -1,0 +1,26 @@
+[
+  {
+    "complianceState": "NonCompliant",
+    "isCompliant": false,
+    "policyAssignmentId": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Authorization/policyAssignments/asb-security-baseline",
+    "policyAssignmentName": "asb-security-baseline",
+    "policyDefinitionName": "0961003e-5a0a-4549-abde-af6a37f2724d",
+    "policyDefinitionReferenceId": "diskEncryptionShouldBeAppliedOnVirtualMachines",
+    "policySetDefinitionName": "1f3afdf9-d0c9-4c3d-847f-89da613e70a8",
+    "resourceId": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.Compute/virtualMachines/vm-claims-batch01",
+    "resourceType": "Microsoft.Compute/virtualMachines",
+    "timestamp": "2026-11-02T03:11:42Z"
+  },
+  {
+    "complianceState": "NonCompliant",
+    "isCompliant": false,
+    "policyAssignmentId": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Authorization/policyAssignments/asb-security-baseline",
+    "policyAssignmentName": "asb-security-baseline",
+    "policyDefinitionName": "1e66c121-a66a-4b1f-9b83-0fd99bf0fc2d",
+    "policyDefinitionReferenceId": "keyVaultsShouldHavePurgeProtectionEnabled",
+    "policySetDefinitionName": "1f3afdf9-d0c9-4c3d-847f-89da613e70a8",
+    "resourceId": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-sandbox/providers/Microsoft.KeyVault/vaults/kv-sandbox-dev",
+    "resourceType": "Microsoft.KeyVault/vaults",
+    "timestamp": "2026-11-02T03:11:42Z"
+  }
+]

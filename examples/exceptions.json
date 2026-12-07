@@ -1,0 +1,27 @@
+{
+  "register": "Risk-accepted exceptions. Each entry covers one failing resource in one test.",
+  "exceptions": [
+    {
+      "id": "EXC-001",
+      "control": "AC-6",
+      "test": "AC-6.aws-no-direct-admin",
+      "resource": "svc-legacy-etl",
+      "owner": "j.ramos@contoso.example (Data Platform lead)",
+      "justification": "Legacy ETL job needs broad Glue, S3 and Redshift rights until it moves to a scoped role (CHG-2291). Key is used only from the ETL host; GuardDuty and CloudTrail alerts cover it.",
+      "approved_by": "ciso@contoso.example",
+      "approved": "2026-08-01",
+      "expires": "2026-11-30"
+    },
+    {
+      "id": "EXC-002",
+      "control": "IA-5",
+      "test": "IA-5.aws-access-key-rotation",
+      "resource": "bob.dev (access key 1)",
+      "owner": "bob.okafor@contoso.example",
+      "justification": "",
+      "approved_by": "",
+      "approved": "2026-10-01",
+      "expires": "2027-01-31"
+    }
+  ]
+}

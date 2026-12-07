@@ -1,0 +1,15 @@
+{
+  "DetectorIds": [
+    "4cb7d0e1example9a8b7c6d5e4f3a2b1c"
+  ],
+  "Detectors": [
+    {
+      "DetectorId": "4cb7d0e1example9a8b7c6d5e4f3a2b1c",
+      "Status": "ENABLED",
+      "FindingPublishingFrequency": "FIFTEEN_MINUTES",
+      "ServiceRole": "arn:aws:iam::111122223333:role/aws-service-role/guardduty.amazonaws.com/AWSServiceRoleForAmazonGuardDuty",
+      "CreatedAt": "2023-01-09T10:10:00.000Z",
+      "UpdatedAt": "2026-06-14T09:00:00.000Z"
+    }
+  ]
+}

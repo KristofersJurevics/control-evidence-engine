@@ -1,0 +1,133 @@
+{
+  "Buckets": [
+    {
+      "Name": "contoso-cloudtrail-111122223333",
+      "CreationDate": "2023-01-09T09:58:00Z",
+      "BucketRegion": "us-east-1",
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "aws:kms",
+              "KMSMasterKeyID": "arn:aws:kms:us-east-1:111122223333:key/1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+            },
+            "BucketKeyEnabled": true
+          }
+        ]
+      },
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "TagSet": [
+        {
+          "Key": "data-classification",
+          "Value": "confidential"
+        },
+        {
+          "Key": "owner",
+          "Value": "platform"
+        }
+      ]
+    },
+    {
+      "Name": "contoso-claims-phi-prod",
+      "CreationDate": "2024-03-18T14:00:00Z",
+      "BucketRegion": "us-east-1",
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "aws:kms",
+              "KMSMasterKeyID": "arn:aws:kms:us-east-1:111122223333:key/1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+            },
+            "BucketKeyEnabled": true
+          }
+        ]
+      },
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "TagSet": [
+        {
+          "Key": "data-classification",
+          "Value": "phi"
+        },
+        {
+          "Key": "owner",
+          "Value": "platform"
+        }
+      ]
+    },
+    {
+      "Name": "contoso-analytics-exports",
+      "CreationDate": "2025-02-11T11:20:00Z",
+      "BucketRegion": "us-east-1",
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "AES256"
+            },
+            "BucketKeyEnabled": false
+          }
+        ]
+      },
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "TagSet": [
+        {
+          "Key": "data-classification",
+          "Value": "internal"
+        },
+        {
+          "Key": "owner",
+          "Value": "platform"
+        }
+      ]
+    },
+    {
+      "Name": "contoso-static-assets",
+      "CreationDate": "2024-07-01T08:00:00Z",
+      "BucketRegion": "us-east-1",
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "AES256"
+            },
+            "BucketKeyEnabled": false
+          }
+        ]
+      },
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "TagSet": [
+        {
+          "Key": "data-classification",
+          "Value": "public-approved"
+        },
+        {
+          "Key": "owner",
+          "Value": "platform"
+        }
+      ]
+    }
+  ],
+  "Owner": {
+    "ID": "c0ffee00example1234canonicaluserid"
+  }
+}

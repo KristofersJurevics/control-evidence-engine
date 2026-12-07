@@ -1,0 +1,112 @@
+[
+  {
+    "name": "stclaimsphi01",
+    "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.Storage/storageAccounts/stclaimsphi01",
+    "kind": "StorageV2",
+    "location": "eastus2",
+    "sku": {
+      "name": "Standard_ZRS",
+      "tier": "Standard"
+    },
+    "tags": {
+      "data-classification": "phi",
+      "owner": "claims-platform"
+    },
+    "enableHttpsTrafficOnly": true,
+    "minimumTlsVersion": "TLS1_2",
+    "allowBlobPublicAccess": false,
+    "allowSharedKeyAccess": false,
+    "publicNetworkAccess": "Disabled",
+    "encryption": {
+      "keySource": "Microsoft.Keyvault",
+      "requireInfrastructureEncryption": false,
+      "services": {
+        "blob": {
+          "enabled": true,
+          "keyType": "Account",
+          "lastEnabledTime": "2025-04-10T09:12:00Z"
+        },
+        "file": {
+          "enabled": true,
+          "keyType": "Account",
+          "lastEnabledTime": "2025-04-10T09:12:00Z"
+        }
+      },
+      "keyvaultproperties": {
+        "keyname": "cmk-storage",
+        "keyvaulturi": "https://kv-claims-prod.vault.azure.net/",
+        "keyversion": null
+      }
+    }
+  },
+  {
+    "name": "stclaimslogs01",
+    "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-claims-prod/providers/Microsoft.Storage/storageAccounts/stclaimslogs01",
+    "kind": "StorageV2",
+    "location": "eastus2",
+    "sku": {
+      "name": "Standard_ZRS",
+      "tier": "Standard"
+    },
+    "tags": {
+      "data-classification": "internal",
+      "owner": "claims-platform"
+    },
+    "enableHttpsTrafficOnly": true,
+    "minimumTlsVersion": "TLS1_2",
+    "allowBlobPublicAccess": false,
+    "allowSharedKeyAccess": false,
+    "publicNetworkAccess": "Disabled",
+    "encryption": {
+      "keySource": "Microsoft.Storage",
+      "requireInfrastructureEncryption": false,
+      "services": {
+        "blob": {
+          "enabled": true,
+          "keyType": "Account",
+          "lastEnabledTime": "2025-04-10T09:12:00Z"
+        },
+        "file": {
+          "enabled": true,
+          "keyType": "Account",
+          "lastEnabledTime": "2025-04-10T09:12:00Z"
+        }
+      }
+    }
+  },
+  {
+    "name": "stsecaudit01",
+    "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/resourceGroups/rg-security-logs/providers/Microsoft.Storage/storageAccounts/stsecaudit01",
+    "kind": "StorageV2",
+    "location": "eastus2",
+    "sku": {
+      "name": "Standard_ZRS",
+      "tier": "Standard"
+    },
+    "tags": {
+      "data-classification": "confidential",
+      "owner": "secops"
+    },
+    "enableHttpsTrafficOnly": true,
+    "minimumTlsVersion": "TLS1_2",
+    "allowBlobPublicAccess": false,
+    "allowSharedKeyAccess": false,
+    "publicNetworkAccess": "Disabled",
+    "encryption": {
+      "keySource": "Microsoft.Storage",
+      "requireInfrastructureEncryption": false,
+      "services": {
+        "blob": {
+          "enabled": true,
+          "keyType": "Account",
+          "lastEnabledTime": "2025-04-10T09:12:00Z"
+        },
+        "file": {
+          "enabled": true,
+          "keyType": "Account",
+          "lastEnabledTime": "2025-04-10T09:12:00Z"
+        }
+      }
+    }
+  }
+]

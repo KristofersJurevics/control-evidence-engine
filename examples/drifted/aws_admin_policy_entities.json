@@ -1,0 +1,28 @@
+{
+  "PolicyGroups": [
+    {
+      "GroupName": "PlatformAdmins",
+      "GroupId": "AGPA4EXAMPLEPLATFORM1",
+      "Members": [
+        "alice.ops"
+      ]
+    }
+  ],
+  "PolicyUsers": [
+    {
+      "UserName": "svc-legacy-etl",
+      "UserId": "AIDA4EXAMPLELEGACYETL"
+    }
+  ],
+  "PolicyRoles": [
+    {
+      "RoleName": "OrganizationAccountAccessRole",
+      "RoleId": "AROA4EXAMPLEORGACCESS"
+    },
+    {
+      "RoleName": "BreakGlassAdmin",
+      "RoleId": "AROA4EXAMPLEBREAKGLAS"
+    }
+  ],
+  "IsTruncated": false
+}

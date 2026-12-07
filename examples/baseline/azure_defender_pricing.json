@@ -1,0 +1,57 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Security/pricings/VirtualMachines",
+      "name": "VirtualMachines",
+      "type": "Microsoft.Security/pricings",
+      "pricingTier": "Standard",
+      "freeTrialRemainingTime": "PT0S",
+      "subPlan": "P2"
+    },
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Security/pricings/SqlServers",
+      "name": "SqlServers",
+      "type": "Microsoft.Security/pricings",
+      "pricingTier": "Free",
+      "freeTrialRemainingTime": "PT0S"
+    },
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Security/pricings/StorageAccounts",
+      "name": "StorageAccounts",
+      "type": "Microsoft.Security/pricings",
+      "pricingTier": "Standard",
+      "freeTrialRemainingTime": "PT0S",
+      "subPlan": "DefenderForStorageV2"
+    },
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Security/pricings/KeyVaults",
+      "name": "KeyVaults",
+      "type": "Microsoft.Security/pricings",
+      "pricingTier": "Standard",
+      "freeTrialRemainingTime": "PT0S",
+      "subPlan": "PerKeyVault"
+    },
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Security/pricings/Arm",
+      "name": "Arm",
+      "type": "Microsoft.Security/pricings",
+      "pricingTier": "Standard",
+      "freeTrialRemainingTime": "PT0S",
+      "subPlan": "PerSubscription"
+    },
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Security/pricings/Containers",
+      "name": "Containers",
+      "type": "Microsoft.Security/pricings",
+      "pricingTier": "Free",
+      "freeTrialRemainingTime": "PT0S"
+    },
+    {
+      "id": "/subscriptions/9f2c4e1a-5b7d-4c3e-8a10-2d6f0e4b7c11/providers/Microsoft.Security/pricings/CloudPosture",
+      "name": "CloudPosture",
+      "type": "Microsoft.Security/pricings",
+      "pricingTier": "Free",
+      "freeTrialRemainingTime": "PT0S"
+    }
+  ]
+}

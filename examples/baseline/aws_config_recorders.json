@@ -1,0 +1,26 @@
+{
+  "ConfigurationRecorders": [
+    {
+      "name": "default",
+      "roleARN": "arn:aws:iam::111122223333:role/aws-service-role/config.amazonaws.com/AWSServiceRoleForConfig",
+      "recordingGroup": {
+        "allSupported": true,
+        "includeGlobalResourceTypes": true,
+        "resourceTypes": [],
+        "recordingStrategy": {
+          "useOnly": "ALL_SUPPORTED_RESOURCE_TYPES"
+        }
+      },
+      "recordingMode": {
+        "recordingFrequency": "CONTINUOUS"
+      },
+      "Status": {
+        "name": "default",
+        "lastStartTime": "2023-01-09T10:05:00Z",
+        "recording": true,
+        "lastStatus": "SUCCESS",
+        "lastStatusChangeTime": "2026-11-02T05:50:01Z"
+      }
+    }
+  ]
+}
