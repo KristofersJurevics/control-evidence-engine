@@ -296,6 +296,8 @@ configuration, and a stretched mapping is worse than none in front of an auditor
 
 ## Evidence pack
 
+Verify the ledger before copying its head into a commit or ticket: `python -m cee ledger-head sample-output/ledger.jsonl` (use `--format git-trailer` for an `Evidence-Ledger-Head:` line).
+
 ```
 out/baseline/
   evidence.json       results, every evidence record, snapshot SHA-256s, catalog and register hashes

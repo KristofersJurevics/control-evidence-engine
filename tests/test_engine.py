@@ -123,6 +123,52 @@ class EvidencePack(unittest.TestCase):
         self.pack, self.head = write_pack(env, r, self.out, CATALOG.read_bytes(), reg, ledger=str(self.ledger),
                                           clock=lambda: FIXED)
 
+    def test_ledger_head_reports_verified_last_run(self):
+        env, results = evaluate_example("drifted")
+        pack, _ = write_pack(env, results, self.tmp / "pack2", CATALOG.read_bytes(), b"",
+                             ledger=str(self.ledger), clock=lambda: FIXED)
+        last = read_chain(self.ledger)[-1]
+        with unittest.mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(main(["ledger-head", str(self.ledger)]), 0)
+        self.assertEqual(len(out.getvalue().splitlines()), 1)
+        for value in ("2 runs", pack["run_id"], pack["as_of"], last["hash"]):
+            self.assertIn(value, out.getvalue())
+        with unittest.mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(main(["ledger-head", str(self.ledger), "--format", "git-trailer"]), 0)
+        self.assertEqual(out.getvalue(), f"Evidence-Ledger-Head: {last['hash']}\n")
+
+    def test_ledger_head_rejects_tampering_without_printing_a_hash(self):
+        env, results = evaluate_example("drifted")
+        write_pack(env, results, self.tmp / "pack2", CATALOG.read_bytes(), b"",
+                   ledger=str(self.ledger), clock=lambda: FIXED)
+        entries = read_chain(self.ledger)
+        entries[0]["data"]["as_of"] = "2000-01-01"
+        self.ledger.write_text("".join(json.dumps(e) + "\n" for e in entries))
+        with unittest.mock.patch("sys.stdout", new_callable=io.StringIO) as out, \
+                unittest.mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            self.assertEqual(main(["ledger-head", str(self.ledger)]), 1)
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("hash", err.getvalue())
+
+    def test_ledger_head_rejects_empty_and_malformed_input(self):
+        for content in ("", "not json\n", "[]\n"):
+            self.ledger.write_text(content)
+            with self.subTest(content=content), \
+                    unittest.mock.patch("sys.stdout", new_callable=io.StringIO) as out, \
+                    unittest.mock.patch("sys.stderr", new_callable=io.StringIO):
+                self.assertEqual(main(["ledger-head", str(self.ledger)]), 1)
+            self.assertEqual(out.getvalue(), "")
+
+    def test_ledger_head_rejects_a_different_kind_of_chain(self):
+        chain = ChainWriter(clock=lambda: FIXED)
+        chain.append("run.start", {"run_id": "example", "as_of": "2026-12-07"})
+        chain.write(self.ledger)
+        with unittest.mock.patch("sys.stdout", new_callable=io.StringIO) as out, \
+                unittest.mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            self.assertEqual(main(["ledger-head", str(self.ledger)]), 1)
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("cross-run ledger", err.getvalue())
+
     def test_pack_contents(self):
         for f in ("evidence.json", "report.html", "summary.md", "access_review.csv", "run-log.jsonl"):
             self.assertTrue((self.out / f).is_file(), f)

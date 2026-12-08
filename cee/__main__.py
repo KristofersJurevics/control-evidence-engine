@@ -5,6 +5,7 @@
   python -m cee verify out/baseline --snapshots examples/baseline
   python -m cee review-check out/baseline/access_review.csv
   python -m cee coverage [--check]
+  python -m cee ledger-head out/ledger.jsonl [--format git-trailer]
 
 Exit codes: run exits 1 if any control fails, drift exits 1 if any control
 regressed, verify and review-check exit 1 on any problem.
@@ -18,6 +19,7 @@ from pathlib import Path
 
 from .access_review import check_completed
 from .catalog import DEFAULT_CATALOG, load_catalog
+from .chain import read_chain, verify_chain
 from .coverage import DOC, generate
 from .drift import compare, to_markdown as drift_md, to_text
 from .engine import evaluate
@@ -96,6 +98,34 @@ def cmd_coverage(a) -> int:
     return 0
 
 
+def cmd_ledger_head(a) -> int:
+    try:
+        entries = read_chain(a.ledger)
+        ok, problems = verify_chain(entries)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"Invalid ledger: {exc}", file=sys.stderr)
+        return 1
+    if not ok:
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+    if not entries:
+        print("Ledger is empty", file=sys.stderr)
+        return 1
+    if any(entry.get("event") != "run" for entry in entries):
+        print("Expected a cross-run ledger", file=sys.stderr)
+        return 1
+    last = entries[-1]
+    data = last.get("data")
+    if not isinstance(data, dict) or not all(isinstance(data.get(k), str) for k in ("run_id", "as_of")):
+        print("Last ledger entry has no run metadata", file=sys.stderr)
+        return 1
+    if a.format == "git-trailer":
+        print(f"Evidence-Ledger-Head: {last['hash']}")
+    else:
+        print(f"{len(entries)} runs  run {json.dumps(data['run_id'])}  as of {json.dumps(data['as_of'])}  head {last['hash']}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="cee", description="Continuous control monitoring: snapshots in, evidence out")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -130,6 +160,11 @@ def main(argv=None) -> int:
     c = sub.add_parser("coverage", help="regenerate docs/coverage.md")
     c.add_argument("--check", action="store_true", help="exit 1 if docs/coverage.md is stale")
     c.set_defaults(fn=cmd_coverage)
+
+    h = sub.add_parser("ledger-head", help="verify a ledger and print its head for anchoring")
+    h.add_argument("ledger")
+    h.add_argument("--format", choices=("summary", "git-trailer"), default="summary")
+    h.set_defaults(fn=cmd_ledger_head)
 
     args = ap.parse_args(argv)
     return args.fn(args)
